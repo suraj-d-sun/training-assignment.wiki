@@ -76,3 +76,29 @@ Commit a snapshot of all changes in the working directory. This only includes mo
 A shortcut command that immediately creates a commit with a passed commit message. By default, git commit will open up the locally configured text editor, and prompt for a commit message to be entered. Passing the -m option will forgo the text editor prompt in-favor of an inline message.
 
 `$ git commit --amend `
+This option adds another level of functionality to the commit command. Passing this option will modify the last commit. Instead of creating a new commit, staged changes will be added to the previous commit.
+
+
+***
+
+## Stages of a file
+### Untracked 
+### Staged 
+### Tracked 
+### Modified
+
+## .gitignore
+
+## Diffing
+## Branching
+## Log command
+## Reset and Revert
+## Cherry Pick
+## Merge conflicts
+## Stashing
+## Remote
+## Pull & Push
+## GitHub & GitLab
+## Merge Request
+## Pull Request
+## Forking
