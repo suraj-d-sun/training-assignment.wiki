@@ -129,19 +129,95 @@ Shows the content we added after the previous commit.
 ## Reset and Revert
 ***
 ## Cherry Pick
+
+* Is used if you want to apply particular commit from one branch into another branch.
+* Mainly used if you don't want to merge the whole branch & want some of the commits of that branch.
+* Syntax: First go to branch in which you want the commit then `git cherry-pick <hash of the commit you want>`
 ***
+
 ## Merge conflicts
+
+Merging and conflicts are a common part of the Git experience. Conflicts generally arise when two people have changed the same lines in a file, or if one developer deleted a file while another developer was modifying it.
+
+Types of merge conflicts
+
+* Git fails to start the merge
+
+A merge will fail to start when Git sees there are changes in either the working directory or staging area of the current project. Git fails to start the merge because these pending changes could be written over by the commits that are being merged in. The local state will need to be stabilized using `git stash`, `git checkout`, `git commit` or `git reset`.
+
+
+* Git fails during the merge
+
+A failure DURING a merge indicates a conflict between the current local branch and the branch being merged. This indicates a conflict with another developers code. Git will do its best to merge the files but will leave things for you to resolve manually in the conflicted files. 
+
+
 ***
 ## Stashing
+
+This command allows you to switch branches without committing the changes in the current branch. git stash temporarily shelves (or stashes) changes you've made to your working copy so you can work on something else, and then come back and re-apply them later on. Commands are as follows: `git stash` `git stash apply` `git stash clear`.
 ***
 ## Remote
+
+Remote repositories are versions of your project that are hosted on the Internet or network somewhere. You can have several of them, each of which generally is either read-only or read/write for you.
+
+* This command authorizes you to create, view, and delete connections to other repositories present in the system.
+* Some crucial commands are as follows: `git remote` `git remote -v` `git remote add <name_file> <url>` `git remote rename <old-name> <new-name>`
 ***
 ## Pull & Push
+
+* The git pull command is a combination of git fetch which fetches the recent commits in the local repository and git merge, which will merge the branch from a remote to a local branch also 'remote_name' is the repository name and 'branch_name' is the name of the specific branch.
+* The git push command is used to transfer or push the commit, which is made on a local branch in your computer to a remote repository like GitHub.
+* Crucial commands are as follows: `git push 'remote_name' 'branch_name'` `git pull 'remote_name' 'branch_name'`
 ***
 ## GitHub & GitLab
+
+GitLab : GitLab is a repository hosting manager tool that is developed by GitLab Inc and is used for the software development process. It provides a variety of management by which we can streamline our collaborative workflow for completing the software development lifecycle. It also allows us to import the repository from Google Code, Bitbucket, etc. 
+
+
+Following are some features of GitLab: 
+
+* Open-source community edition repository management platform.
+* Easy Maintaining of a repository on a server.
+* Offers tools like Group Milestones, Time Tracking and Issue Tracker, etc. for effective development.
+* More Spontaneous User interface and authentication features.
+* User Permission and Branch protection are enhanced.
+
+
+GitHub: GitHub is a repository hosting service tool that features collaboration and access control. It is a platform for programmers to fix bugs together and host open-source projects. GitHub is designed for the developers and to help them track their changes into a project through the repository. 
+Following are some features of GitHub: 
+
+
+Specifies milestones and labels to the projects.
+* Comparison view between branches is allowed.
+* GitHub Pages allows us to publish and host websites within GitHub.
+* Syntax highlight feature.
+* It allows third-party API integrations for bug tracking and cloud hosting.
+
 ***
 ## Merge Request
+
+A merge request is simply a request from a user to merge their code from one branch to another, typically to the master branch. Git merge requests (MR) are the foundation of the GitLab version control platform. They are called merge requests because their final action is merging the branch with the main feature branch.
+
 ***
 ## Pull Request
+
+Pull requests let you tell others about changes you've pushed to a branch in a repository on GitHub. Once a pull request is opened, you can discuss and review the potential changes with collaborators and add follow-up commits before your changes are merged into the base branch.
+
 ***
+
+## Merge vs Pull
+
+* Their difference lies in which site they are used; GitHub uses the Git pull request, and GitLab uses the Git merge request.
+* Consider both of them the web-based version of saying to a project team, "Hey guys, I've been working on this cool thing, and I want to add it to our collective work. Is everyone cool with this? If not, can you suggest any edits or tweaks? Otherwise, I plan to add my work now."
+* Remember that, in both cases, there’s a difference between the request and the command. For example, users initiate a pull request because they want to execute a Git pull command, and users submit a merge request when they want to run Git merge.
+
 ## Forking
+
+A fork is a rough copy of a repository. Forking a repository allows you to freely test and debug with changes without affecting the original project. One of the excessive use of forking is to propose changes for bug fixing. To resolve an issue for a bug that you found, you can:
+
+
+* Fork the repository.
+* Make the fix.
+* Forward a pull request to the project owner.
+
+The forking and branching are excellent ways to contribute to an open-source project. These two features of Git allows the enhanced collaboration on the projects. Forking is a safe way to contribute. It allows us to make a rough copy of the project. We can freely experiment on the project. After the final version of the project, we can create a pull request for merging. It is a straight-forward process.
