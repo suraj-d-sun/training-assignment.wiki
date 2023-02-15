@@ -82,23 +82,66 @@ This option adds another level of functionality to the commit command. Passing t
 ***
 
 ## Stages of a file
-### Untracked 
-### Staged 
-### Tracked 
-### Modified
+* ### Untracked 
+
+Untracked basically means that Git sees a file you didn’t have in the previous snapshot (commit), and which hasn’t yet been staged.
+
+
+* ### Staged 
+
+Data is safely stored in the local database.
+
+* ### Unmodified
+
+The files that haven't changed since the last commit. 
+
+
+* ### Modified
+
+Means that you have changed the file but not committed it to the database yet.
+
+
+***
+
 
 ## .gitignore
 
+A gitignore file specifies intentionally untracked files that Git should ignore. Files already tracked by Git are not affected. The purpose of gitignore files is to ensure that certain files not tracked by Git remain untracked. 
+
+To stop tracking a file that is currently tracked, use `$ git rm --cached`.
+
+
+***
+
+
 ## Diffing
+
+`$ git diff`
+
+Shows the content we added after the previous commit.
+***
+
+
 ## Branching
+***
 ## Log command
+***
 ## Reset and Revert
+***
 ## Cherry Pick
+***
 ## Merge conflicts
+***
 ## Stashing
+***
 ## Remote
+***
 ## Pull & Push
+***
 ## GitHub & GitLab
+***
 ## Merge Request
+***
 ## Pull Request
+***
 ## Forking
