@@ -388,7 +388,66 @@ public class BankAccount {
 * Inheritance allows the subclass to reuse the code and functionality of the parent class, thus promoting code reusability and reducing code redundancy. The subclass can also add new methods or properties or override existing ones inherited from the parent class, allowing for further customization and specialization.
 
 * To implement inheritance in OOP, the parent class is defined with its properties and methods, and the child class is defined with the keyword "extends" followed by the name of the parent class. The child class then has access to all the properties and methods of the parent class.
+```
+public class Rectangle {
+    private double length;
+    private double width;
+    
+    public Rectangle(double length, double width) {
+        this.length = length;
+        this.width = width;
+    }
+    
+    public double getLength() {
+        return length;
+    }
+    
+    public void setLength(double length) {
+        this.length = length;
+    }
+    
+    public double getWidth() {
+        return width;
+    }
+    
+    public void setWidth(double width) {
+        this.width = width;
+    }
+    
+    public double getArea() {
+        return length * width;
+    }
+}
 
+public class Box extends Rectangle {
+    private double height;
+    
+    public Box(double length, double width, double height) {
+        super(length, width);
+        this.height = height;
+    }
+    
+    public double getHeight() {
+        return height;
+    }
+    
+    public void setHeight(double height) {
+        this.height = height;
+    }
+    
+    public double getVolume() {
+        return getArea() * height;
+    }
+}
+```
+
+```
+Rectangle rectangle = new Rectangle(10, 5);
+System.out.println("Rectangle area: " + rectangle.getArea());
+
+Box box = new Box(10, 5, 2);
+System.out.println("Box volume: " + box.getVolume());
+```
 ## Polymorphism
 * Polymorphism is one of the fundamental principles of object-oriented programming (OOP) that refers to the ability of objects to take on multiple forms or behaviors based on their context. It allows objects to be used in a variety of ways without knowing their specific type or implementation.
 
@@ -432,5 +491,72 @@ _Here, the method "speak" is overridden in the "Dog" class, and when the method 
 
  
 ## Overriding
+* Method overriding is a feature in object-oriented programming that allows a subclass to provide its own implementation of a method that is already defined in its superclass. When a subclass overrides a method, it provides a new implementation of the method that is specific to the subclass, while keeping the same method signature as the original method. 
+
+* When an object of the subclass type is used to invoke the overridden method, the subclass's implementation of the method is executed instead of the superclass's implementation. This allows the subclass to modify the behavior of the method inherited from the superclass without changing the interface of the class.
+
+Here's an example that demonstrates method overriding in Java:
+```
+class Animal {
+   public void makeSound() {
+      System.out.println("The animal makes a sound");
+   }
+}
+class Dog extends Animal {
+   public void makeSound() {
+      System.out.println("The dog barks");
+   }
+}
+public class Main {
+   public static void main(String[] args) {
+      Animal myAnimal = new Animal();
+      Animal myDog = new Dog();
+      myAnimal.makeSound();
+      myDog.makeSound();
+   }
+}
+```
+
+Output : 
+```
+The animal makes a sound
+The dog barks
+```
+_This demonstrates how method overriding works in Java. When a method is called on an object, Java looks for the method in the object's class first. If the method is not found, it looks in the superclass, and so on up the inheritance chain. If the method is found in a subclass, the subclass's implementation is called instead of the superclass's implementation._
+
 
 ## Overloading
+* Method overloading is a feature in object-oriented programming that allows a class to have multiple methods with the same name, but with different parameters. When a method is called, Java determines which version of the method to call based on the number, type, and order of the parameters passed to the method.
+
+* Method overloading allows us to write code that can handle different types of input without having to write separate methods with different names. This makes the code more concise and easier to read. It also provides more flexibility to the code by allowing the method to operate on different types of input without the need for multiple methods.
+
+* When overloading a method, the method name must be the same, but the parameter list must be different. The parameter list can differ in the number of parameters, their types, or their order. The return type of the method is not considered as part of the method signature, _so two methods with the same name and parameter list but different return types are not considered to be overloaded, and will result in a compilation error_.
+
+Here's an example that demonstrates method overloading in Java:
+```
+class Calculator {
+   public int add(int x, int y) {
+      return x + y;
+   }
+   public double add(double x, double y) {
+      return x + y;
+   }
+   public int add(int x, int y, int z) {
+      return x + y + z;
+   }
+}
+public class Main {
+   public static void main(String[] args) {
+      Calculator calc = new Calculator();
+      System.out.println(calc.add(5, 10));
+      System.out.println(calc.add(5.5, 10.5));
+      System.out.println(calc.add(5, 10, 15));
+   }
+}
+```
+Output:
+```
+15
+16.0
+30
+```
