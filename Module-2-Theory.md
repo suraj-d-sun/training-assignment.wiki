@@ -346,3 +346,91 @@ In Java, there are certain naming conventions that are commonly used to make the
 5. **Package names** should be in lowercase letters and should be a single word or a series of words separated by periods. For example: com.example.myproject, org.apache.commons.lang3.
 
 6. **Parameter/Fields names** should be in camelCase and start with a lowercase letter. For example: name, age, amount.
+
+***
+
+# OOPs
+Object-oriented programming (OOP) is a programming paradigm that is based on the concept of objects. In Java, OOP is implemented through classes, which are templates for creating objects.
+## Encapsulation
+* Encapsulation is one of the four fundamental principles of object-oriented programming (OOP) and refers to the mechanism of hiding the internal workings of an object from the outside world and exposing only the necessary information to interact with it.
+
+* In OOP, an object is an instance of a class that has its own set of attributes (data) and methods (functions). Encapsulation allows the data of an object to be protected from unwanted access and modification by outside code.
+
+* To achieve encapsulation, the internal data of an object is declared as private or protected and can only be accessed through the public methods of the object. The public methods act as a gateway to the internal state of the object and can provide access to or modify the object's data in a controlled manner. This helps to ensure that the object's internal state remains consistent and avoids accidental or intentional interference from other code.
+
+Here is an example : 
+```
+public class BankAccount {
+    private int accountNumber;
+    private double balance;
+    
+    public void setAccountNumber(int accountNumber) {
+        this.accountNumber = accountNumber;
+    }
+    
+    public int getAccountNumber() {
+        return accountNumber;
+    }
+    
+    public void setBalance(double balance) {
+        this.balance = balance;
+    }
+    
+    public double getBalance() {
+        return balance;
+    }
+}
+```
+
+## Inheritance
+* Inheritance is one of the four fundamental principles of object-oriented programming (OOP) and refers to the ability of a class to inherit properties and methods from another class. The class that is inherited from is known as the superclass or parent class, and the class that inherits from it is known as the subclass or child class.
+
+* Inheritance allows the subclass to reuse the code and functionality of the parent class, thus promoting code reusability and reducing code redundancy. The subclass can also add new methods or properties or override existing ones inherited from the parent class, allowing for further customization and specialization.
+
+* To implement inheritance in OOP, the parent class is defined with its properties and methods, and the child class is defined with the keyword "extends" followed by the name of the parent class. The child class then has access to all the properties and methods of the parent class.
+
+## Polymorphism
+* Polymorphism is one of the fundamental principles of object-oriented programming (OOP) that refers to the ability of objects to take on multiple forms or behaviors based on their context. It allows objects to be used in a variety of ways without knowing their specific type or implementation.
+
+* Polymorphism allows code to be written in a more flexible and extensible manner, as objects can be used in a variety of contexts without needing to know their specific implementation. This also allows for greater code reuse and easier maintenance, as changes to a single implementation of a method can be propagated to all classes that use that method.
+
+* A person at the same time can have different characteristics. Like a man at the same time is a father, a husband, and an employee. So the same person possesses different behavior in different situations. 
+
+### Types of Polymorphism : 
+1. `Compile-time polymorphism or method overloading` :
+This type of polymorphism is resolved at compile-time and is also known as static polymorphism. Method overloading is an example of compile-time polymorphism, where multiple methods can have the same name, but their parameters are different. The appropriate method to call is determined at compile-time based on the arguments passed to the method. 
+
+Here is an example:
+```
+class Math {
+   public int add(int a, int b) {
+      return a + b;
+   }
+
+   public double add(double a, double b) {
+      return a + b;
+   }
+}
+```
+
+2. `Runtime polymorphism or method overriding`:
+This type of polymorphism is resolved at runtime and is also known as dynamic polymorphism. Method overriding is an example of runtime polymorphism, where a method in a subclass has the same name and signature as a method in its parent class. When the method is called on an object of the subclass, the method in the subclass is called instead of the method in the parent class. 
+```
+class Animal {
+   public void speak() {
+      System.out.println("The animal makes a sound");
+   }
+}
+
+class Dog extends Animal {
+   public void speak() {
+      System.out.println("The dog barks");
+   }
+}
+```
+_Here, the method "speak" is overridden in the "Dog" class, and when the method is called on an object of the "Dog" class, the "speak" method in the "Dog" class is called instead of the method in the parent "Animal" class._
+
+ 
+## Overriding
+
+## Overloading
