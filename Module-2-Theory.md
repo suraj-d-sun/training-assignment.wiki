@@ -626,3 +626,101 @@ In Java, arithmetic operators are used to perform basic arithmetic operations on
 4. `/ (division)`: Divides the first operand by the second operand and produces the quotient.
 
 5. `% (modulus)`: Divides the first operand by the second operand and produces the remainder.
+
+
+***
+
+# Control Flow Statements
+## For Loop
+In Java, a for loop is a control flow statement that allows you to execute a block of code repeatedly a certain number of times, or for a specified range of values. The syntax for a for loop in Java is as follows:
+```
+for (initialization; condition; update) {
+    // code to be executed
+}
+```
+* for loops are an essential part of Java programming and are used to iterate over arrays, lists, and other data structures, as well as to execute a block of code a specific number of times.
+
+## Enhanced For Loop
+The enhanced for loop (also known as the "for-each" loop) is a simpler way of iterating through an array or a collection of elements in Java. It was introduced in Java 5 and provides a more concise and readable way of looping through elements compared to a traditional for loop. The syntax of an enhanced for loop is as follows:
+```
+for (elementType element : array) {
+    // code to be executed
+}
+```
+* The enhanced for loop can also be used to iterate through collections such as lists and sets in Java. It's a useful tool for quickly and easily iterating through collections of elements in your Java programs.
+
+## While Loop
+In Java, a while loop is a control flow statement that allows you to execute a block of code repeatedly as long as a certain condition is true. The while loop consists of a single condition that is evaluated before each iteration of the loop. If the condition is true, the loop body is executed; otherwise, the loop terminates.The syntax for a while loop in Java is as follows:
+```
+while (condition) {
+    // code to be executed
+}
+```
+
+## Switch
+In Java, the switch statement provides a convenient way to execute different blocks of code based on the value of a variable or an expression. It is often used as a replacement for a series of if-else statements when you have a large number of possible conditions to check. 
+
+The syntax for a switch statement in Java is as follows:
+
+```
+switch (expression) {
+    case value1:
+        // code to be executed if expression == value1
+        break;
+    case value2:
+        // code to be executed if expression == value2
+        break;
+    // add more cases as needed
+    default:
+        // code to be executed if none of the cases match
+        break;
+}
+```
+* Here, expression is the variable or expression that you want to test against different values. Each case specifies a possible value that expression can take, along with the code to be executed if the value matches the case. The default case specifies the code to be executed if none of the cases match the value of expression. The break statement is used to exit the switch block and prevent execution of the subsequent cases.
+
+## Do Loop
+In Java, a loop is a control structure that allows you to execute a block of code repeatedly based on a condition. One type of loop in Java is the "do-while" loop. In this syntax, the code within the curly braces {} is executed at least once, and then the condition is checked. 
+
+If the condition is true, the loop will continue to execute and the code within the curly braces will be executed again. If the condition is false, the loop will end and the code execution will continue after the loop. 
+
+The syntax of a do-while loop in Java is as follows:
+```
+do {
+    // code to be executed
+} while (condition);
+```
+
+## Continue
+In Java, the continue keyword is used within loops (such as for, while, or do-while loops) to skip the rest of the code within the loop for the current iteration, and move on to the next iteration.
+
+## Break
+* In Java, the break keyword is used within loops (such as for, while, or do-while loops) and switch statements to immediately exit the loop or switch block.
+* Similarly, the break keyword can be used within a switch statement to exit the switch block. When break is encountered in a switch block, the execution of the block is immediately exited and the code execution continues after the switch block.
+
+## Labelled/Unlabelled Statements
+1. In Java, a labeled statement is a statement that is preceded by a label (an identifier followed by a colon :). A labeled statement can be used in conjunction with the break and continue keywords to control the flow of execution in nested loops and switch statements.
+
+Here's an example of a labeled statement in Java:
+```
+outerloop:
+for (int i = 1; i <= 5; i++) {
+    innerloop:
+    for (int j = 1; j <= 3; j++) {
+        if (i * j > 4) {
+            break outerloop; // exit both loops
+        }
+        System.out.println(i + " " + j);
+    }
+}
+```
+2.  An unlabeled statement is a statement that is not preceded by a label. These statements can be used within loops and switch statements to control the flow of execution.
+
+Here's an example of an unlabeled continue statement in Java:
+```
+for (int i = 1; i <= 10; i++) {
+    if (i % 2 == 0) {
+        continue; // skip even numbers
+    }
+    System.out.println(i);
+}
+```
