@@ -987,5 +987,105 @@ String objects in Java are also subject to garbage collection, just like any oth
 
 # Dates
 ## Working with Dates, TimeZone
+In Java, the Date class is used to represent a specific instant in time, accurate to the nearest millisecond. It is part of the java.util package and provides methods for working with dates and times. 
 
+The Date class provides a number of methods for working with dates and times, including:
+
+* **getTime()**: returns the number of milliseconds since January 1, 1970, 00:00:00 GMT represented by this Date object.
+* **toString()**: returns a string representation of this Date object in the format "dow mon dd hh:mm:ss zzz yyyy" (where "dow" is the day of the week, "mon" is the month, "dd" is the day of the month, "hh:mm:ss" is the time in hours, minutes, and seconds, and "zzz" is the time zone).
+* **before(Date when)**: returns true if this Date object represents a time before the specified Date object.
+* **after(Date when)**: returns true if this Date object represents a time after the specified Date object.
+* **equals(Object obj)** - This method checks whether this Date object is equal to the specified object.
+* **hashCode()** - This method returns a hash code value for this Date object.
+* **toInstant()** - This method converts this Date object to an Instant object.
+```
+public class DateExample {
+  public static void main(String[] args) {
+    // create a new Date object representing the current date and time
+    Date now = new Date();
+    System.out.println("Current date and time: " + now.toString());
+  }
+}
+```
+### TIMEZONE
+In computing, a timezone is a region of the world where all clocks are set to the same standard time, usually based on the Coordinated Universal Time (UTC) or Greenwich Mean Time (GMT). Timezones are used to standardize time across the world and ensure that everyone is on the same page when it comes to scheduling events, communicating with others in different time zones, and more.
+
+In Java, timezones are represented by the java.util.TimeZone class. This class provides methods to get information about a particular timezone, such as its display name, its offset from UTC, and the available IDs for the timezone.
+```
+import java.util.Date;
+import java.util.TimeZone;
+
+public class TimeZoneExample {
+  public static void main(String[] args) {
+    // create a new Date object representing the current date and time
+    Date now = new Date();
+
+    // get the default timezone
+    TimeZone defaultTz = TimeZone.getDefault();
+
+    // print out the current date and time in the default timezone
+    System.out.println("Current date and time in default timezone: " + now.toString());
+
+    // create a new timezone object for Pacific Standard Time (PST)
+    TimeZone pst = TimeZone.getTimeZone("PST");
+
+    // set the timezone for the Date object to PST
+    now.setTime(now.getTime() + pst.getRawOffset());
+    now.setHours(now.getHours() + pst.getDSTSavings());
+
+    // print out the current date and time in PST
+    System.out.println("Current date and time in PST: " + now.toString());
+  }
+}
+```
 ## Date Parsing, Conversion
+In Java, there are several ways to parse and convert dates. Here are some examples:
+
+1. Using `SimpleDateFormat` class:
+```
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+public class DateConversionExample {
+   public static void main(String[] args) {
+      SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
+      String dateInString = "27/02/2023";
+      try {
+         Date date = formatter.parse(dateInString);
+         System.out.println(date);
+      } catch (Exception e) {
+         e.printStackTrace();
+      }
+   }
+}
+```
+
+Output : 
+```
+Mon Feb 27 00:00:00 UTC 2023
+```
+
+
+2. Using `LocalDate` and `DateTimeFormatter` classes:
+```
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+public class DateConversionExample {
+   public static void main(String[] args) {
+      String dateInString = "27/02/2023";
+      DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+      try {
+         LocalDate date = LocalDate.parse(dateInString, formatter);
+         System.out.println(date);
+      } catch (Exception e) {
+         e.printStackTrace();
+      }
+   }
+}
+```
+Output : 
+
+```
+2023-02-27
+```
