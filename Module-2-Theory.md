@@ -560,3 +560,69 @@ Output:
 16.0
 30
 ```
+
+
+***
+
+
+# Operators
+In Java, operators are symbols or keywords that are used to perform specific operations on operands, which can be variables, literals, or expressions. Java supports a wide variety of operators, including arithmetic operators, relational operators, logical operators, bitwise operators, assignment operators, and conditional operators.
+
+## Instanceof
+In Java, the `instanceof` operator is used to test whether an object is an instance of a particular class or interface. The `instanceof` operator returns a boolean value, true if the object is an instance of the specified class or interface, and false otherwise.
+
+
+The syntax of the instanceof operator is as follows:
+```
+object instanceof class
+```
+
+Here's an example of how the instanceof operator can be used:
+```
+public class Example {
+    public static void main(String[] args) {
+        Object obj1 = new String("Hello");
+        Object obj2 = new Integer(42);
+
+        System.out.println(obj1 instanceof String);   // true
+        System.out.println(obj1 instanceof Object);   // true
+        System.out.println(obj2 instanceof Integer);  // true
+        System.out.println(obj2 instanceof Object);   // true
+        System.out.println(obj1 instanceof Integer);  // false
+        System.out.println(obj2 instanceof String);   // false
+    }
+}
+```
+
+## Conditional
+In Java, the conditional operator (also known as the ternary operator) is a shorthand way of writing an if-else statement. The conditional operator takes three operands: a boolean expression, an expression to be evaluated if the boolean expression is true, and an expression to be evaluated if the boolean expression is false. The conditional operator can be a useful way to write concise and readable code when dealing with simple if-else statements.
+
+
+The syntax of the conditional operator is as follows:
+```
+boolean_expression ? expression_if_true : expression_if_false
+```
+
+## Logical
+In Java, logical operators are used to combine boolean expressions and produce a new boolean value. Java provides three logical operators: && (logical AND), || (logical OR), and ! (logical NOT). Logical operators are an important part of conditional statements and loops in Java, and are used extensively in boolean expressions in Java programs.
+
+
+1. `&& (logical AND)`: The && operator returns true if both of its operands are true, and false otherwise. If the first operand is false, the second operand is not evaluated, since the overall result will always be false.
+
+2. `|| (logical OR)`: The || operator returns true if at least one of its operands is true, and false otherwise. If the first operand is true, the second operand is not evaluated, since the overall result will always be true.
+
+3. `! (logical NOT)`: The ! operator is a unary operator that negates the boolean value of its operand. If the operand is true, the ! operator returns false, and if the operand is false, the ! operator returns true.
+
+
+## Arithmetic
+In Java, arithmetic operators are used to perform basic arithmetic operations on numerical data types. Arithmetic operators are an essential part of performing mathematical calculations in Java programs. Java provides the following arithmetic operators:
+
+1. `+ (addition)`: Adds two operands and produces the sum. Also used for string concatenation.
+
+2. `- (subtraction)`: Subtracts the second operand from the first operand and produces the difference.
+
+3. `* (multiplication)`: Multiplies two operands and produces the product.
+
+4. `/ (division)`: Divides the first operand by the second operand and produces the quotient.
+
+5. `% (modulus)`: Divides the first operand by the second operand and produces the remainder.
