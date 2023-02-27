@@ -818,3 +818,48 @@ In Java, exceptions are organized into a hierarchy of classes and subclasses. Th
 * Unchecked Exceptions: The unchecked exceptions are just opposite to the checked exceptions. The compiler will not check these exceptions at compile time. In simple words, if a program throws an unchecked exception, and even if we didn’t handle or declare it, the program would not give a compilation error.
 
 ## Creating a custom Exception
+Creating our own Exception is known as custom exception or user-defined exception. Basically, Java custom exceptions are used to customize the exception according to user need. Here are some reasons why you might want to use custom exceptions in your code:
+
+1. **Better readability**: Custom exceptions can provide better readability to your code by describing the error in a more meaningful way. 
+
+2. **Custom error handling**: Custom exceptions can be used to handle specific errors in a unique way. Custom exceptions can be tailored to meet these specific needs.
+
+3. **Encapsulation**: Custom exceptions allow you to encapsulate the error-handling logic in one place. 
+
+Here's an example of how to create a custom exception class: 
+```
+class NegativeNumberException extends RuntimeException 
+{
+    NegativeNumberException(String message) 
+    {
+        super(message);
+    }
+};
+class AAA
+{
+    public int square(int num) throws NegativeNumberException 
+    {
+        if(num<0) throw new NegativeNumberException("Things just got out of hands...");
+        return num*num;
+    }
+};
+class eg1psp
+{
+    public static void main(String gg[])
+    {
+        try 
+        {
+            AAA a=new AAA();
+            int result=a.square(-4);
+            System.out.println(result);
+        }catch(NegativeNumberException e) 
+        {
+        System.out.println("An error occurred   : " + e.getMessage());
+        }
+    }
+};
+```
+
+* In this example, a new exception class called NegativeNumberException is created by extending the Exception class. The constructor for this class calls the constructor of the Exception class and passes it a message that will be displayed when the exception is thrown.
+* To use the custom exception, you can throw it from a method using the throw keyword.
+* In this example, the square method is called with a negative number as input. This causes a NegativeNumberException to be thrown, which is caught by a catch block in the main method. The getMessage method of the NegativeNumberException class is used to display an error message to the user.
