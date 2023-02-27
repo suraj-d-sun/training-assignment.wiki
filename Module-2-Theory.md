@@ -724,3 +724,97 @@ for (int i = 1; i <= 10; i++) {
     System.out.println(i);
 }
 ```
+
+***
+
+# Exceptions
+In Java, an exception is an event that occurs during the execution of a program that disrupts the normal flow of the program's instructions. When an exception occurs, the program stops executing its normal instructions and instead jumps to a special block of code called an exception handler. Exceptions can be thrown manually by a program, or they can be thrown automatically by the Java Virtual Machine (JVM) when it encounters an error.
+
+There are two types of exceptions in Java: checked exceptions and unchecked exceptions. 
+* Checked exceptions must be handled explicitly by the programmer in their code, either by catching the exception or by declaring that the method throws the exception. 
+* Unchecked exceptions, on the other hand, do not need to be handled explicitly, and can be caught or allowed to propagate up the call stack.
+
+An exception can be caused by a variety of factors, such as: 
+1. Division by zero
+2. Null pointer dereference
+3. Out of bounds array access
+4. Invalid input data
+5. Invalid format
+6. File or I/O errors
+7. Network errors
+
+## Try-Catch
+The try statement allows you to define a block of code to be tested for errors while it is being executed.
+
+The catch statement allows you to define a block of code to be executed if an error occurs in the try block.
+
+* The try-and-catch keywords come in pairs 
+Here's the basic syntax of a try-catch statement in Java:
+```
+try {
+    // code that might throw an exception
+} catch (ExceptionType1 e1) {
+    // code to handle ExceptionType1
+} catch (ExceptionType2 e2) {
+    // code to handle ExceptionType2
+} 
+```
+
+## Try-with-Resource
+In Java, the try-with-resources statement is used to automatically close resources that are opened in a try block, even if an exception is thrown. Prior to Java 7, it was necessary to use a finally block to close resources, but the try-with-resources statement simplifies this process. In this syntax, one or more resources are declared and initialized in the try block. These resources are automatically closed at the end of the try block, even if an exception is thrown. 
+
+Here's the basic syntax of a try-with-resources statement in Java:
+```
+try (ResourceType resource1 = new ResourceType();
+     ResourceType resource2 = new ResourceType();) {
+    // use resources
+} catch (Exception e) {
+    // handle exceptions
+}
+```
+
+Here's an example of a try-with-resources statement in Java:
+```
+try (FileWriter writer = new FileWriter("output.txt")) {
+    writer.write("Hello, world!");
+} catch (IOException e) {
+    System.out.println("An error occurred: " + e.getMessage());
+}
+```
+* In this example, a FileWriter is declared and initialized in the try block. The write method is called to write a string to the file. Because the FileWriter was declared in the try block, it is automatically closed when the try block is exited, regardless of whether an exception was thrown.
+
+
+## Finally
+The finally block is optional and is used to specify code that should be executed regardless of whether an exception was thrown or not. This block is typically used to clean up resources or perform final operations. 
+```
+try {
+    // code that might throw an exception
+} catch (ExceptionType1 e1) {
+    // code to handle ExceptionType1
+} catch (ExceptionType2 e2) {
+    // code to handle ExceptionType2
+} finally {
+    // code to be executed regardless of whether an exception was thrown or not
+}
+```
+* In this syntax, the try block encloses the code that might throw an exception. If an exception is thrown, the corresponding catch block is executed. The catch block specifies the type of exception it can handle, and the variable is used to reference the exception object.
+
+The finally block is used to specify code that should be executed regardless of whether an exception was thrown or not. This block is executed after the try block and the catch block, and it can be used to close resources or perform other final operations.
+
+
+## Exception Hierarchy
+In Java, exceptions are organized into a hierarchy of classes and subclasses. The root of the hierarchy is the Throwable class, which has two main subclasses: Error and Exception.
+
+![01](https://user-images.githubusercontent.com/93374839/221535271-782e659e-b019-49ed-945e-0c3ef4b00e82.png)
+
+`Error` objects are thrown to indicate serious problems that cannot be handled by the program, such as OutOfMemoryError or StackOverflowError. These errors are typically caused by problems outside of the program's control, such as hardware failures or operating system problems.
+
+`Exception` objects, on the other hand, are thrown to indicate problems that can be handled by the program. There are several subclasses of Exception, including RuntimeException and IOException.
+
+![01](https://user-images.githubusercontent.com/93374839/221536031-295bfb2a-fcf3-4155-a21b-becd71ec09a7.png)
+
+* Checked Exceptions: Checked exceptions are called compile-time exceptions because these exceptions are checked at compile-time by the compiler.
+
+* Unchecked Exceptions: The unchecked exceptions are just opposite to the checked exceptions. The compiler will not check these exceptions at compile time. In simple words, if a program throws an unchecked exception, and even if we didn’t handle or declare it, the program would not give a compilation error.
+
+## Creating a custom Exception
