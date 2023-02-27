@@ -863,3 +863,123 @@ class eg1psp
 * In this example, a new exception class called NegativeNumberException is created by extending the Exception class. The constructor for this class calls the constructor of the Exception class and passes it a message that will be displayed when the exception is thrown.
 * To use the custom exception, you can throw it from a method using the throw keyword.
 * In this example, the square method is called with a negative number as input. This causes a NegativeNumberException to be thrown, which is caught by a catch block in the main method. The getMessage method of the NegativeNumberException class is used to display an error message to the user.
+
+
+***
+
+# Strings
+## String, StringBuilder and StringBuffer.
+### Strings
+In Java, a string is a sequence of characters. Strings are a fundamental data type and are widely used in programming. Strings in Java are represented by the String class, which is part of the Java API. 
+
+Here are some important features of strings in Java:
+
+1. **Strings are immutable**: Once a string is created, it cannot be changed. Any operation that modifies a string actually creates a new string.
+2. **String literals**: String literals are created using double quotes. For example, "Hello, world!" is a string literal.
+3. **String concatenation**: Strings can be concatenated using the + operator. For example, "Hello, " + "world!" creates a new string that contains the concatenation of the two original strings.
+4. **String methods**: The String class provides many useful methods for manipulating strings. Some common methods include length(), charAt(), substring(), indexOf(), toLowerCase(), toUpperCase(), trim(), and split().
+5. **String comparison**: Strings can be compared using the equals() method. For example, "hello".equals("world") returns false.
+```
+String str1 = "Hello, ";
+String str2 = "world!";
+String str3 = str1 + str2;
+System.out.println(str3); // Output: "Hello, world!"
+
+String s=new String("This is awesome");
+System.out.println(s);
+```
+
+### StringBuilder
+In Java, StringBuilder is a mutable sequence of characters. It is used to efficiently construct strings by adding, inserting, or deleting characters in a sequence. Unlike strings, StringBuilder can be modified in place, which makes it more efficient for tasks that involve manipulating strings.
+
+Here is an example of how to use StringBuilder in Java:
+```
+StringBuilder sb = new StringBuilder();
+sb.append("Hello"); // Append a string to the StringBuilder
+sb.append(", ");
+sb.append("world!");
+String str = sb.toString(); // Convert the StringBuilder to a string
+System.out.println(str); // Output: "Hello, world!"
+```
+* Pros:
+1. **Mutable**: StringBuilder is a mutable class, which means that its contents can be modified. This is in contrast to the String class, which is immutable. 
+2. **Efficient**: Because StringBuilder is mutable, it is more efficient than using the + operator to concatenate strings. When you use the + operator to concatenate strings, a new string is created each time, which can be slow and inefficient when concatenating many strings.
+3. **Convenient**: StringBuilder provides a simple and convenient API for working with strings. It has methods for appending, inserting, and deleting characters, as well as methods for getting the length of the string and converting the StringBuilder to a regular string.
+
+* Cons:
+1. **Not thread-safe**: StringBuilder is not thread-safe, which means that it should not be used in multithreaded applications without proper synchronization. If multiple threads try to modify a StringBuilder object simultaneously, it can lead to data corruption and unexpected results.
+2. **No compile-time checks**: Because StringBuilder is a mutable class, there are no compile-time checks to ensure that you are using it correctly. 
+3. **Limited functionality**: StringBuilder provides a basic set of methods for manipulating strings, but it lacks many of the more advanced string manipulation capabilities that are available in regular expressions and other string libraries.
+
+### StringBuffer
+In Java, StringBuffer is another class that is similar to StringBuilder. It is also a mutable sequence of characters and is used for efficiently constructing strings by adding, inserting, or deleting characters in a sequence. The main difference between StringBuffer and StringBuilder is that StringBuffer is thread-safe, which means that it can be safely used in multithreaded applications.
+
+Here is an example of how to use StringBuffer in Java:
+```
+StringBuffer sb = new StringBuffer();
+sb.append("Hello"); // Append a string to the StringBuffer
+sb.append(", ");
+sb.append("world!");
+String str = sb.toString(); // Convert the StringBuffer to a string
+System.out.println(str); // Output: "Hello, world!"
+```
+
+* Pros:
+1. **Thread-safe**: StringBuffer is thread-safe, which means that it can be safely used in multithreaded applications without causing data corruption or unexpected results.
+2. **Mutable**: StringBuffer is also a mutable class, which means that its contents can be modified. 
+3. **Efficient**: Because StringBuffer is mutable, it is more efficient than using the + operator to concatenate strings. 
+
+* Cons:
+1. **Not as efficient as StringBuilder**: While StringBuffer is efficient for string manipulations, it is not quite as efficient as StringBuilder. 
+2. **Limited functionality**: StringBuffer provides a basic set of methods for manipulating strings, but it lacks many of the more advanced string manipulation capabilities that are available in regular expressions and other string libraries.
+
+## String manipulation and various methods on String class.
+String manipulation is a common task in programming, and Java provides a number of methods on the String class for manipulating strings. These are just a few examples of the methods available on the String class in Java. By using these and other methods, you can easily manipulate strings in a variety of ways to meet the needs of your application. 
+
+Here are some of the most commonly used methods:
+
+* **length()**: Returns the length of the string.
+
+* **charAt(int index)**: Returns the character at the specified index.
+
+* **substring(int beginIndex)**: Returns a substring starting from the specified index to the end of the string.
+
+* **substring(int beginIndex, int endIndex)**: Returns a substring starting from the specified begin index and ending at the specified end index.
+
+* **indexOf(String str)**: Returns the index of the first occurrence of the specified substring in the string, or -1 if it is not found.
+
+* **lastIndexOf(String str)**: Returns the index of the last occurrence of the specified substring in the string, or -1 if it is not found.
+
+* **startsWith(String prefix)**: Returns true if the string starts with the specified prefix, and false otherwise.
+
+* **endsWith(String suffix)**: Returns true if the string ends with the specified suffix, and false otherwise.
+
+* **toUpperCase()**: Returns a new string with all the characters converted to uppercase.
+
+* **toLowerCase()**: Returns a new string with all the characters converted to lowercase.
+
+* **trim()**: Returns a new string with leading and trailing whitespace removed.
+
+* **replace(char oldChar, char newChar)**: Returns a new string with all occurrences of the specified old character replaced by the new character.
+
+* **replaceAll(String regex, String replacement)**: Returns a new string with all occurrences of the specified regular expression replaced by the replacement string.
+
+* **split(String regex)**: Splits the string into an array of substrings using the specified regular expression as the delimiter.
+
+* **join(CharSequence delimiter, CharSequence... elements)**: Joins the specified elements into a single string separated by the specified delimiter.
+
+## String and Memory
+In Java, strings are represented as objects of the String class, and they are stored in the heap memory. Each String object consists of two parts:
+* A reference to the character array that holds the string's value.
+* The length of the string.
+
+As we know both Stack and Heap space are part of Java Virtual Machine (JVM) But these memory spaces are used for different purposes. Stack space contains specific values that are short-lived whereas Heap space is used by Java Runtime to allocate memory to objects and JRE classes. In Java, strings are stored in the heap area.
+ By the use of the ‘new’ keyword, the JVM will create a new string object in the normal heap area even if the same string object is present in the string pool.
+
+![01](https://user-images.githubusercontent.com/93374839/221548825-5e2148f5-25ef-425e-8903-e0378d859eee.png)
+
+Another important concept to be aware of when working with strings and memory in Java is string interning. String interning is a technique used by the JVM to reduce memory usage by storing only one copy of each unique string value in memory. When a string is created using string literals, the JVM checks if an identical string already exists in the string pool, and if so, it returns a reference to the existing string object instead of creating a new one. This can be especially useful when working with large numbers of string values that contain repeated data.
+
+String objects in Java are also subject to garbage collection, just like any other object in the heap memory. When a string is no longer referenced by any variable in the program, it becomes eligible for garbage collection, and its memory can be reclaimed by the JVM.
+
+
