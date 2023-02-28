@@ -1089,3 +1089,76 @@ Output :
 ```
 2023-02-27
 ```
+
+***
+
+# Wrapper Classes
+Wrapper classes in Java are a set of classes that allow primitive data types to be used as objects. In Java, primitive data types such as int, double, char, and boolean are not objects, and as such, they cannot be used directly in many of Java's built-in functions that require objects.
+
+Wrapper classes provide a way to convert primitive data types into objects, so they can be used in situations where objects are required. The wrapper classes in Java include : `Integer`, `Double`, `Character`, `Boolean`, `Short`, `Long`, `Byte`, `Float`
+
+Wrapper classes also provide useful methods for working with primitive data types. For example, the Integer class provides methods for converting between binary, octal, and hexadecimal formats, as well as methods for parsing strings into integer values.
+
+## Creating Wrapper Objects
+Wrapper classes in Java can be used in a variety of ways. Here are a few examples:
+1. **Creating wrapper class objects**:
+```
+Integer myInt = new Integer(5);
+```
+
+2. **Converting primitive data types to wrapper class objects**:
+To convert a primitive data type to an object of the corresponding wrapper class, you can use the valueOf() method of the wrapper class. 
+```
+int myInt = 5;
+Integer myInteger = Integer.valueOf(myInt);
+``` 
+
+3. **Converting wrapper class objects to primitive data types**:
+To convert an object of a wrapper class to the corresponding primitive data type, you can use the xxxValue() method of the wrapper class, where "xxx" is the name of the primitive data type. For example:
+```
+Integer myInteger = new Integer(5);
+int myInt = myInteger.intValue();
+```
+
+4. **Using wrapper classes in collections**:
+```
+ArrayList<Integer> myList = new ArrayList<Integer>();
+myList.add(new Integer(5));
+```
+
+## Autoboxing
+Boxing is the process of converting a primitive type to its corresponding wrapper object. Unboxing is the reverse process of converting a wrapper object to its corresponding primitive type. This is particularly useful when using collections, which require objects rather than primitive types:
+```
+ArrayList<Integer> list = new ArrayList<>();
+int num = 123;
+list.add(num); // boxing
+int result = list.get(0); // unboxing
+```
+
+## Wrapper Objects Conversion
+Wrapper class objects can be easily converted to and from primitive data types and other wrapper class objects using the provided methods and constructors. These conversions are useful in various programming scenarios where the type of the data needs to be changed for further processing or to comply with method signatures.
+
+
+Here are some examples of how to convert wrapper class objects:
+1. **Converting a String to a wrapper class object**: Wrapper classes provide static valueOf() methods to convert strings to their corresponding wrapper class objects. For example, to convert a string "123" to an Integer object:
+```
+String str = "123";
+Integer num = Integer.valueOf(str);
+```
+2. **Converting a wrapper class object to a primitive data type**: Wrapper classes provide methods to extract the primitive value from the object. For example, to extract the int value from an Integer object:
+```
+Integer num = new Integer(123);
+int i = num.intValue();
+```
+3. **Converting a wrapper class object to a String**: Wrapper classes provide toString() method to convert an object to a String. For example, to convert an Integer object to a String:
+```
+Integer num = new Integer(123);
+String str = num.toString();
+```
+4. **Converting a wrapper class object to a different type of wrapper class object**: Wrapper classes provide constructors that accept another wrapper class object. For example, to convert a Long object to an Integer object:
+```
+Long longNum = new Long(123);
+Integer intNum = new Integer(longNum.intValue());
+```
+
+
