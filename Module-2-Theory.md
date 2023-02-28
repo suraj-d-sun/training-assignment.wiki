@@ -1135,6 +1135,25 @@ list.add(num); // boxing
 int result = list.get(0); // unboxing
 ```
 
+## Unboxing
+In Java, "unboxing" refers to the process of converting a wrapper class object to its corresponding primitive data type. For example, if you have an object of the Integer class, you can unbox it to its corresponding primitive int value.
+
+Here is an example of unboxing in Java:
+```
+Integer numObj = new Integer(10); // create an Integer object
+int num = numObj.intValue(); // unbox the Integer object to an int value
+System.out.println(num); // prints "10"
+```
+* Note that starting with Java 5, Java supports automatic unboxing. This means that you can use a wrapper class object wherever a primitive value is expected, and Java will automatically unbox the object for you. 
+
+Here is an example:
+```
+Integer numObj = new Integer(10); // create an Integer object
+int num = numObj; // automatically unbox the Integer object to an int value
+System.out.println(num); // prints "10"
+```
+
+
 ## Wrapper Objects Conversion
 Wrapper class objects can be easily converted to and from primitive data types and other wrapper class objects using the provided methods and constructors. These conversions are useful in various programming scenarios where the type of the data needs to be changed for further processing or to comply with method signatures.
 
@@ -1162,3 +1181,427 @@ Integer intNum = new Integer(longNum.intValue());
 ```
 
 
+# Garbage Collection
+* Garbage collection is the automatic process by which Java runtime system manages the memory used by a Java program. The garbage collector automatically identifies and releases the memory that is no longer used by the program, thus preventing memory leaks and other memory-related issues.
+
+* In Java, all objects are stored in the heap memory. When an object is created, Java allocates memory for it in the heap. When the object is no longer needed, Java releases the memory it occupied in the heap. However, the Java program itself does not have direct control over when and how memory is allocated or released. Instead, Java runtime system uses a garbage collector to manage the memory.
+
+* Java garbage collector works by periodically running in the background and identifying objects that are no longer in use by the program. An object is considered "garbage" if it cannot be accessed by any part of the program, meaning there are no references to it in the program. The garbage collector then frees up the memory occupied by the garbage objects so that it can be reused by the program.
+
+* The garbage collector runs automatically, typically when the JVM detects that the heap is running out of memory. The JVM then runs the garbage collector to free up memory occupied by garbage objects.
+
+## Java Memory Management Overview
+Java Memory Management is the process of managing and optimizing the allocation and use of memory in a Java program. Memory management is a critical aspect of any programming language, as it can affect the performance, stability, and reliability of the program.
+
+In Java, memory management is handled by the Java Virtual Machine (JVM). The JVM allocates and manages memory for the program, including the heap and the stack. The heap is where objects are allocated, and the stack is where method calls and local variables are stored.
+
+Java uses automatic memory management, which means that the programmer does not have to explicitly allocate and deallocate memory. Instead, the JVM automatically manages memory by using a process called garbage collection.
+
+
+# Collections and Generics
+## HashCode & equals method
+* In Java, the hashCode() method is used to get the hash code value of an object. The hash code value is an integer that represents the object's memory address. The hashCode() method is used to implement hash tables and other data structures that require quick lookup of objects. The hashCode() method is defined in the Object class and can be overridden in the subclass to provide a custom implementation.
+
+* In Java, the equals() method is used to compare two objects for equality. The method is defined in the Object class and can be overridden in a subclass to provide a custom implementation. The default implementation of the equals() method in the Object class compares objects based on their memory address, which means that two objects are considered equal only if they refer to the same memory location.
+Here is an Example : 
+```
+import java.util.*;
+class Employee 
+{
+    private Integer id;
+    private String name;
+    public Employee()
+    {
+        this.id=0;
+        this.name="";
+    }
+    public Employee(int id,String name)
+    {
+        this.id=id;
+        this.name=name;
+    }
+    void setId(int id)
+    {
+        this.id=id;
+    }
+    void setName(String name)
+    {
+        this.name=name;
+    }
+    int getId()
+    {
+        return this.id;
+    }
+    String getName()
+    {
+        return this.name;
+    }
+    public int hashCode() 
+    {
+        int hashCode=0;
+        Random random=new Random();
+        hashCode=random.nextInt(6001) + name.hashCode();
+        return hashCode;
+    }
+    public boolean equals(Object obj) 
+    {
+        if(obj==null || !(obj instanceof Employee)) return false;
+        Employee other=(Employee)obj;
+        return this.id==other.id && this.name.equals(other.name);
+    }
+}
+class eg2psp
+{
+    public static void main(String gg[])
+    {
+        Employee e1=new Employee(101,"AAAAA");
+        Employee e2=new Employee(102,"BBBBB");
+        Employee e3=new Employee(103,"CCCCC");
+        Employee e4=new Employee(104,"DDDDD");
+        System.out.println(e1.hashCode());
+        System.out.println(e2.hashCode());
+        System.out.println(e1.equals(e4));
+        System.out.println(e2.equals(e3));
+    }
+};
+```
+
+## Collections classes.
+In Java, Collection classes are used to store and manipulate groups of objects. Java provides a wide range of collection classes that are implemented in the Java Collections Framework. The Java Collections Framework is a set of interfaces and classes that provide a standardized way to represent and manipulate groups of objects. Using collection classes in Java makes it easier to manipulate groups of objects as they provide a wide range of methods for adding, removing, and manipulating elements in the collection. Additionally, the collection classes are designed to be efficient and scalable, making them ideal for handling large amounts of data.
+
+The Collection classes in Java can be broadly categorized into two types:
+1. **Interfaces**: These are abstract data types that define the behavior of a collection, but do not provide a concrete implementation. Some of the commonly used interfaces in Java are List, Set, Map, Queue, and Deque.
+
+2. **Classes**: These are concrete implementations of the interfaces that provide the actual implementation of the behavior defined in the interface. Some of the commonly used classes in Java are ArrayList, LinkedList, HashSet, TreeSet, HashMap, TreeMap, PriorityQueue, and ArrayDeque.
+
+### **ArrayList** : 
+In Java, ArrayList is a class that is used to implement the List interface. It is a dynamic array, which means that it can grow or shrink as needed. ArrayList provides a way to store and manipulate groups of objects. Here are some key features of the ArrayList class in Java:
+
+1. **ArrayList is ordered**: Elements in an ArrayList are stored in the order in which they are added.
+2. **ArrayList allows duplicates**: An ArrayList can contain duplicate elements.
+3. **ArrayList is resizable**: The size of an ArrayList can be increased or decreased dynamically based on the number of elements added or removed.
+4. **ArrayList is not thread-safe**: The ArrayList class is not synchronized, which means that it is not safe to use in a multi-threaded environment.
+5. **ArrayList supports random access**: Elements in an ArrayList can be accessed using an index, which makes it easy to retrieve or modify elements at a specific position in the list.
+Here's an example code snippet that shows how to use ArrayList in Java:
+```
+import java.util.*;
+class eg1psp
+{
+    public static void main(String gg[])
+    {
+        ArrayList<String> names=new ArrayList<>();
+        names.add("AAAAA");
+        names.add("BBBBB");
+        names.add("CCCCC");
+        names.add("DDDDD");
+        names.add("EEEEE");
+        System.out.println(names.get(0));
+        names.remove(2);
+        System.out.println("****");
+        for(String s:names) System.out.println(s);        
+    }
+};
+```
+### **LinkedList** : 
+In Java, a LinkedList is a type of data structure that stores a sequence of elements, each of which contains a reference to the next element in the list. The first element in the list is called the head, and the last element is called the tail. Some of the features of a LinkedList in Java include:
+
+1. **Dynamic size**: LinkedList in Java is a dynamic data structure that can grow or shrink in size during runtime.
+2. **Efficient insertion and deletion**: LinkedList provides efficient insertion and deletion operations in comparison to other data structures like arrays.
+3. **Not Synchronized**: LinkedList in Java is not synchronized, which means it is not thread-safe.
+4. **Allows null values**: LinkedList allows null values, and you can add any number of null values to the list.
+5. **Iteration**: You can traverse the elements of a LinkedList using iterators, which provide more control over the iteration process.
+6. **Random access**: LinkedList does not provide random access to elements like an array, and you cannot access an element by its index directly. Instead, you have to traverse the list from the beginning or end to find an element.
+
+Here's an example code snippet that shows how to use LinkedList in Java:
+```
+import java.util.*;
+class eg1psp
+{
+    public static void main(String gg[])
+    {
+        LinkedList<Integer> list=new LinkedList<>();
+        list.add(10);
+        list.add(20);
+        list.add(30);
+        list.add(40);
+        list.add(50);
+        list.add(60);
+        System.out.println(list.get(5));
+        list.remove(2);
+        System.out.println("***********");
+        for(Integer i:list) System.out.println(i);
+    }
+};
+```
+### **HashSet**:
+In Java, HashSet is a class that implements the Set interface and provides a way to store unique elements. It uses a hash table to store the elements and provides constant-time performance for the basic operations like add, remove, contains, and size. Here are the features of HashSet in Java:
+
+1. **Implements the Set interface**: HashSet implements the Set interface in Java, which means that it provides a way to store a collection of unique elements.
+1. **Stores unique elements**: HashSet does not allow duplicate elements to be added. If you try to add an element that already exists in the HashSet, it will not be added.
+1. **Uses a hash table**: HashSet uses a hash table to store the elements. This makes the basic operations like add, remove, contains, and size very efficient with constant-time performance.
+1. **Unordered collection**: HashSet does not maintain any order of elements in which they are added to the set. If you need an ordered collection, you can use LinkedHashSet instead.
+1. **Allows null elements**: HashSet allows null elements to be added to the set.
+1. **Iterating through elements**: You can use the enhanced for loop to iterate through the elements in the HashSet. The elements are not guaranteed to be in any specific order.
+1. **Performance**: HashSet provides good performance for the basic operations like add, remove, contains, and size with constant-time performance. The performance may degrade if the hash table needs to be resized.
+
+Here's an example code snippet that shows how to use HashSet in Java:
+```
+import java.util.*;
+class eg1psp
+{
+    public static void main(String gg[])
+    {
+        HashSet<Integer> hs=new HashSet<>();
+        hs.add(10);
+        hs.add(20);
+        hs.add(30);
+        hs.add(40);
+        hs.add(50);
+        hs.add(10);
+        hs.add(10);
+        System.out.println(hs);
+        System.out.println(hs.contains(100));
+        System.out.println("Size : "+hs.size());
+        System.out.println("**********");
+        for(Integer i:hs) System.out.println(i);
+    }
+};
+```
+### **TreeSet**: 
+In Java, TreeSet is a class that implements the SortedSet interface and provides a way to store elements in a sorted order. It uses a red-black tree to store the elements and provides log(n) time performance for the basic operations like add, remove, contains, and size. Here are the features of TreeSet in Java:
+
+1. **Stores unique elements**: Like HashSet, TreeSet does not allow duplicate elements to be added. If you try to add an element that already exists in the TreeSet, it will not be added.
+1. **Uses a Red-Black tree**: TreeSet uses a self-balancing binary search tree called Red-Black tree to store the elements. This allows the TreeSet to maintain the elements in a sorted order while still providing good performance for basic operations like add, remove, contains, and size.
+1. **Iterator returns elements in sorted order**: The iterator of TreeSet returns the elements in sorted order.
+1. **Subsets**: TreeSet provides methods to get a subset of the elements in the TreeSet based on a range of values.
+1. **Performance**: TreeSet provides good performance for the basic operations like add, remove, contains, and size with log(n) time complexity. However, the performance may degrade if the Red-Black tree needs to be rebalanced.
+
+Here's an example code snippet that shows how to use TreeSet in Java:
+```
+import java.util.TreeSet;
+
+public class TreeSetExample {
+    public static void main(String[] args) {
+        // create a new TreeSet
+        TreeSet<Integer> set = new TreeSet<Integer>();
+
+        // add some elements to the TreeSet
+        set.add(5);
+        set.add(2);
+        set.add(8);
+
+        // print the TreeSet
+        System.out.println("TreeSet: " + set);
+
+        // check if an element is present in the TreeSet
+        if (set.contains(2)) {
+            System.out.println("TreeSet contains 2");
+        }
+
+        // remove an element from the TreeSet
+        set.remove(8);
+
+        // print the TreeSet again
+        System.out.println("TreeSet after removing 8: " + set);
+
+        // get the size of the TreeSet
+        System.out.println("Size of TreeSet: " + set.size());
+
+        // loop through the elements in the TreeSet
+        System.out.println("Elements in TreeSet:");
+        for (int element : set) {
+            System.out.println(element);
+        }
+
+        // clear the TreeSet
+        set.clear();
+
+        // print the TreeSet after clearing it
+        System.out.println("TreeSet after clearing: " + set);
+    }
+}
+```
+
+### **HashMap**:
+In Java, HashMap is a class that implements the Map interface and provides a way to store key-value pairs. Here are the features of HashMap in Java:
+
+1. **Stores key-value pairs**: HashMap is a class that implements the Map interface, which means that it provides a way to store and retrieve key-value pairs.
+1. **Uses hashing**: HashMap uses hashing to store and retrieve the elements, which provides constant-time performance for the basic operations like put, get, remove, and size.
+1. **Stores unique keys**: HashMap does not allow duplicate keys to be added. If you try to add a key that already exists in the HashMap, it will replace the existing value with the new value.
+1. **Allows null keys and values**: HashMap allows null keys and values to be added to the map.
+1. **Iterator is not sorted**: The iterator of HashMap does not return the elements in any particular order. If you need to iterate over the elements in a specific order, you can use a TreeMap instead.
+1. **Resizeable**: HashMap is resizeable, which means that it can grow or shrink dynamically based on the number of elements in the map.
+
+Here's an example code snippet that shows how to use HashSet in Java:
+```
+import java.util.*;
+class eg1psp
+{
+    public static void main(String gg[])
+    {
+        HashMap<Integer,String> hm=new HashMap<>();
+        hm.put(101, "AAAAA");
+        hm.put(102, "BBBBB");
+        hm.put(103, "CCCCC");
+        hm.put(104, "DDDDD");
+        hm.put(105, "EEEEE");
+        System.out.println(hm);
+        System.out.println(hm.containsKey(1002));
+        System.out.println(hm.containsValue("AAAAA"));
+        System.out.println(hm.size());
+        hm.forEach((key,value)->{
+            System.out.println("K : "+key+"V : "+value);
+        });
+    }
+};
+```
+
+### **TreeMap**:
+In Java, TreeMap is a class that implements the SortedMap interface and provides a way to store key-value pairs in a sorted order based on the keys. It uses a red-black tree data structure to store and retrieve the elements, and provides logarithmic-time performance. Here are the features of TreeMap in Java:
+
+1. **Sorted order**: TreeMap is a class that implements the SortedMap interface, which means that it stores the elements in a sorted order based on the keys.
+1. **Uses red-black tree**: TreeMap uses a red-black tree data structure to store and retrieve the elements, which provides logarithmic-time performance for the basic operations like put, get, remove, and size.
+1. **Stores unique keys**: TreeMap does not allow duplicate keys to be added. If you try to add a key that already exists in the TreeMap, it will replace the existing value with the new value.
+1. **Allows null keys**: TreeMap allows null keys to be added to the map, but if you try to access a null key, it will throw a NullPointerException.
+1. **Iterator is sorted**: The iterator of TreeMap returns the elements in ascending order based on the keys.
+1. **Resizeable**: TreeMap is resizeable, which means that it can grow or shrink dynamically based on the number of elements in the map.
+1. **Performance**: TreeMap provides logarithmic-time performance for the basic operations like put, get, remove, and size, as long as the red-black tree is well-balanced.
+
+Here's an example code snippet that shows how to use TreeMap in Java:
+```
+import java.util.*;
+class eg1psp
+{
+    public static void main(String gg[])
+    {
+        TreeMap<Integer,String> tm=new TreeMap<>();
+        tm.put(1001, "Tejasvi");
+        tm.put(1002, "Saloni");
+        tm.put(1003, "Shruti");
+        tm.put(1004, "Rachna");
+        tm.put(1005, "Sanskriti");
+        tm.put(1006, "Neha");
+        System.out.println(tm);
+        System.out.println(tm.containsKey(1001));
+        System.out.println(tm.containsValue("Nandini"));
+        System.out.println("Size : "+tm.size());
+        tm.forEach((k,v)->{
+            System.out.println("K : "+k+", V: "+v);
+        });
+    }
+};
+```
+
+### **PriorityQueue**:
+In Java, PriorityQueue is a class that implements the Queue interface and stores the elements in a priority order. The elements are ordered based on their natural ordering or a custom Comparator that is provided when creating the PriorityQueue. Here are some of the key features of the PriorityQueue class in Java:
+
+1. **Ordering**: PriorityQueue maintains the elements in a priority order, either using their natural ordering or a custom Comparator.
+1. **Duplicates**: PriorityQueue allows duplicate elements to be added.
+1. **Size**: PriorityQueue does not have a fixed size, and can grow dynamically as elements are added.
+1. **Nulls**: PriorityQueue does not allow null elements to be added.
+1. **Performance**: PriorityQueue provides O(log n) time complexity for adding and removing elements, and O(1) time complexity for accessing the head element.
+1. **Implementation**: PriorityQueue is implemented as a heap data structure, which is a complete binary tree where each node has a value less than or equal to its children.
+
+Here's an example code snippet that shows how to use TreeMap in Java:
+```
+import java.util.*;
+class eg1psp
+{
+    public static void main(String gg[])
+    {
+        PriorityQueue<String> pq=new PriorityQueue<String>();
+        pq.add("AAAAA");
+        pq.add("BBBBB");
+        pq.add("CCCCC");
+        pq.add("DDDDD");
+        pq.add("EEEEE");
+        System.out.println("Queue : "+pq);
+        System.out.println("Peeking : "+pq.peek());
+        pq.remove("FFFFF");
+        pq.remove("AAAAA");
+        Iterator iterator=pq.iterator();
+        while(iterator.hasNext())
+        {
+            System.out.println(iterator.next());
+        }
+    }
+};
+```
+
+## Comparator and Comparable interfaces.
+
+### Comparator
+In Java, the Comparator interface is used to define a custom ordering for objects in a collection. A Comparator can be used to sort objects based on their properties, instead of relying on their natural ordering defined by the Comparable interface.
+
+The Comparator interface has a single method, compare(), which takes two objects of the same type and returns an integer value that represents their ordering. The method returns a negative value if the first object is less than the second, a positive value if the first object is greater than the second, and zero if the objects are equal.
+
+
+Here is an example of using a Comparator to sort a list of objects 
+```
+import java.util.*;
+class Student
+{
+    public int rollNumber;
+    public String name;
+    Student()
+    {
+        this.rollNumber=0;
+        this.name="";
+    }
+    Student(int rollNumber,String name)
+    {
+        this.rollNumber=rollNumber;
+        this.name=name;
+    }
+};
+class CustomComparator implements Comparator<Student>
+{
+    public int compare(Student s1,Student s2)
+    {
+        return s1.name.compareTo(s2.name);
+    }
+};
+class eg1psp
+{
+    public static void main(String gg[])
+    {
+        Student s1=new Student(101,"AAAAA");
+        Student s2=new Student(103,"CCCCC");
+        Student s3=new Student(102,"BBBBB");
+        Student s4=new Student(105,"EEEEE");
+        Student s5=new Student(104,"DDDDD");
+        List<Student> list=new ArrayList<>();
+        list.add(s1);
+        list.add(s2);
+        list.add(s3);
+        list.add(s4);
+        list.add(s5);
+        for(Student s:list)
+        {
+            System.out.println(s.rollNumber+" "+s.name);
+        }
+        Collections.sort(list,new CustomComparator());
+        System.out.println("******");
+        for(Student s:list)
+        {
+            System.out.println(s.rollNumber+" "+s.name);
+        }
+    }
+}
+```
+### Comparable
+In Java, "comparable" is an interface that allows objects to be compared with each other. The Comparable interface contains a single method called "compareTo," which compares the current object with the specified object and returns an integer value.
+
+To implement the Comparable interface, a class must provide an implementation of the compareTo method. The compareTo method returns a negative integer, zero, or a positive integer, depending on whether the current object is less than, equal to, or greater than the specified object, respectively.
+
+* Difference between Comparator and Comparable
+Both Comparator and Comparable interfaces are used for comparing objects in Java, but they have some differences in their usage.
+
+The Comparable interface is implemented by a class whose objects can be sorted automatically based on the natural ordering of the objects. The natural ordering is defined by the compareTo() method, which is implemented in the class. The compareTo() method compares the current object with the specified object and returns a negative integer, zero, or a positive integer, depending on whether the current object is less than, equal to, or greater than the specified object, respectively.
+
+The Comparator interface is used when we want to sort objects based on some other criteria that is not their natural ordering. A Comparator provides a comparison function that is used to compare two objects of the same class. Unlike the Comparable interface, the Comparator interface is not implemented by the class itself but rather implemented as a separate class.
+
+![01](https://user-images.githubusercontent.com/93374839/221835386-f59c95f8-7701-46e7-aa8f-910442952770.png)
+
+## Collections Sorting
+## Generics
