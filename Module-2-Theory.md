@@ -1603,6 +1603,38 @@ The Comparator interface is used when we want to sort objects based on some othe
 
 ![01](https://user-images.githubusercontent.com/93374839/221835386-f59c95f8-7701-46e7-aa8f-910442952770.png)
 
-## Collections Sorting
-
 ## Generics
+Generics in Java is a feature that allows us to parameterize types in classes, interfaces, and methods. It provides a way to write reusable code that can work with different types without the need for explicit casting or runtime errors.
+
+
+When we use generics, we define a type parameter in angle brackets < >. The type parameter can be any valid Java identifier, and it represents a placeholder for a specific type. We can then use this type parameter in our class, interface, or method to specify the type of data it will work with.
+
+```
+import java.util.*;
+class Box<T> 
+{
+    private T item;
+    public Box(T item) 
+    {
+        this.item=item;
+    }
+    public T getItem() 
+    {
+        return item;
+    }
+    public void setItem(T item) 
+    {
+        this.item = item;
+    }
+};
+class eg1psp
+{
+    public static void main(String gg[])
+    {
+        Box<Integer> b1=new Box<>(1001);
+        System.out.println(b1.getItem());
+        Box<String> b2=new Box<>("ThanosWasRight");
+        System.out.println(b2.getItem());
+    }
+};
+```
