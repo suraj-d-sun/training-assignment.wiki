@@ -1604,4 +1604,5 @@ The Comparator interface is used when we want to sort objects based on some othe
 ![01](https://user-images.githubusercontent.com/93374839/221835386-f59c95f8-7701-46e7-aa8f-910442952770.png)
 
 ## Collections Sorting
+
 ## Generics
