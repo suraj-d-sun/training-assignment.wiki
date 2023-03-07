@@ -1794,3 +1794,99 @@ The class hierarchy of various File IO classes in Java is as follows:
 * FileInputStream/FileOutputStream
 * FileReader/FileWriter
 * RandomAccessFile
+
+
+***
+
+
+## Java Stream API
+Java Stream API is a powerful feature introduced in Java 8 that allows developers to process collections of data in a declarative manner. It provides a way to perform complex operations on data with concise, readable code. Streams in Java are a sequence of elements that can be processed in parallel or sequentially. The main goal of Streams is to provide a way to process large data sets without using loops or multiple iterations.
+
+
+Streams are composed of three parts:
+1. **Source**: This represents the input data set from which the stream is created.
+2. **Intermediate operations**: These are the operations that transform or filter the data in the stream. Intermediate operations do not produce any result; they only modify the stream.
+3. **Terminal operations**: These are the operations that produce a result or a side effect. Terminal operations are the final operation in the stream.
+
+
+Here's an example of using Stream API to process a collection of numbers:
+```
+List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5);
+
+// Find the sum of all even numbers
+int sum = numbers.stream()
+                 .filter(n -> n % 2 == 0)
+                 .mapToInt(Integer::intValue)
+                 .sum();
+                 
+System.out.println("Sum of even numbers: " + sum);
+```
+
+### Lambda Expressions
+Lambda expressions were introduced in Java 8 as a way to write more concise and functional code. A lambda expression is a way to express a method as an object without actually creating a new class. It is essentially a function that can be passed around as a value, just like any other object.
+Syntax : 
+```
+(parameter1, parameter2) -> { code block }
+```
+
+Here's an example of a lambda expression:
+```
+List<String> names = Arrays.asList("John", "Jane", "Adam", "Eve");
+names.sort((s1, s2) -> s1.compareTo(s2));
+System.out.println(names);
+```
+
+### Functional Interfaces
+Functional interfaces in Java are interfaces that have only one abstract method. They are used to represent a single unit of behavior that can be passed around as a value. Functional interfaces are an essential part of the Java 8 language, and they are widely used with lambda expressions to write concise and functional code.
+```
+@FunctionalInterface
+interface MyFunction {
+    int apply(int a, int b);
+}
+```
+In the above example, we defined a functional interface MyFunction with a single abstract method apply. The @FunctionalInterface annotation is used to indicate that this interface is a functional interface. It is optional, but it helps to prevent accidental addition of new abstract methods to the interface.
+
+Functional interfaces can be used in various ways, such as:
+1. **Passing behavior to a method**: Functional interfaces can be used to pass behavior to a method that accepts a functional interface. Here's an example:
+```
+public static int performOperation(int a, int b, MyFunction function) {
+    return function.apply(a, b);
+}
+int result = performOperation(10,5,(a,b)->a+b);
+```
+
+2. **Using method references**: Method references are a shorthand notation for lambda expressions that invoke a single method. Functional interfaces can be used with method references to create concise and readable code. Here's an example:
+```
+List<String> names = Arrays.asList("John", "Jane", "Adam", "Eve");
+names.sort(String::compareTo);
+System.out.println(names);
+```
+
+
+### SupplierConsumer and BiConsumer
+
+### Predicate and BiPredicate
+
+### Function and BiFunction
+
+### UnaryOperator and BinaryOperator
+UnaryOperator and BinaryOperator are functional interfaces in Java that extend the Function interface. They are used to represent operations that take one or two arguments respectively and return a result of the same type as the arguments.
+
+1. `UnaryOperator`: This functional interface represents an operation that takes a single argument and returns a result of the same type. It extends the Function interface by restricting the type of the input and output to be the same. Here's an example:
+```
+UnaryOperator<Integer> square = x -> x * x;
+int result = square.apply(5);
+```
+* In the above example, we defined a UnaryOperator square that takes an integer and returns its square. We then called the apply method of the UnaryOperator with the integer 5 and stored the result in the result variable.
+
+
+2. `BinaryOperator`: This functional interface represents an operation that takes two arguments of the same type and returns a result of the same type. It extends the BiFunction interface by restricting the type of the input and output to be the same. Here's an example:
+```
+BinaryOperator<Integer> sum = (x, y) -> x + y;
+int result = sum.apply(5, 3);
+```
+* In the above example, we defined a BinaryOperator sum that takes two integers and returns their sum. We then called the apply method of the BinaryOperator with the integers 5 and 3 and stored the result in the result variable.
+
+
+
+### Using Java Streams with Collections.
