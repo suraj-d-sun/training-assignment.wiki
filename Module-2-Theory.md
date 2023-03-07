@@ -1638,3 +1638,159 @@ class eg1psp
     }
 };
 ```
+
+***
+
+## File IO
+File IO (Input/Output) in Java refers to the process of reading data from a file and writing data to a file. In Java, the standard library provides various classes and methods for performing file IO operations.
+
+To perform file IO in Java, we need to follow these steps:
+
+1. **Create a File Object**: The first step is to create a File object that represents the file we want to read from or write to. The File class is located in the java.io package.
+2. **Open the file**: Once we have created the File object, we need to open the file using the appropriate class. To read from a file, we use a FileReader or a FileInputStream. To write to a file, we use a FileWriter or a FileOutputStream.
+3. **Read or Write Data**: Once the file is open, we can start reading from or writing to the file using the appropriate method. For reading, we can use BufferedReader or Scanner classes to read the file line by line or character by character. For writing, we can use BufferedWriter or PrintWriter classes to write the data to the file.
+4. **Close the file**: Once we are done reading from or writing to the file, we need to close the file using the close() method. This step is important to ensure that all the resources used by the file are freed up.
+
+
+### Understanding of various File related classes
+In Java, there are various file-related classes that are used for file input/output operations. Here are some of the commonly used file-related classes in Java along with their brief explanation and examples : 
+
+1. **File** : The File class represents a file or directory in the file system. It provides methods to perform various operations on files and directories such as creating, deleting, renaming, and checking existence.
+```
+File file = new File("C:/Users/MyDocuments/myfile.txt");
+```
+
+2. **FileReader/FileWriter** : FileReader and FileWriter classes are used to read and write character-oriented data from and to a file, respectively.
+```
+FileReader reader = new FileReader("C:/Users/MyDocuments/myfile.txt");
+FileWriter writer = new FileWriter("C:/Users/MyDocuments/myfile.txt");
+```
+
+3. **FileInputStream/FileOutputStream**: FileInputStream and FileOutputStream classes are used to read and write binary data from and to a file, respectively.
+```
+FileInputStream input = new FileInputStream("C:/Users/MyDocuments/myfile.txt");
+FileOutputStream output = new FileOutputStream("C:/Users/MyDocuments/myfile.txt");
+```
+
+4. **PrintWriter**: The PrintWriter class is used to write formatted data to a file. It provides methods to print different types of data such as integers, doubles, strings, etc.
+```
+PrintWriter writer = new PrintWriter(new File("C:/Users/MyDocuments/myfile.txt"));
+```
+
+5. **RandomAccessFile**: The RandomAccessFile class is used to read and write data to a file at a specific position. It provides methods to seek to a specific position in a file and read/write data from/to that position.
+```
+RandomAccessFile file = new RandomAccessFile("C:/Users/MyDocuments/myfile.txt", "rw");
+```
+
+### Read/Write Files
+Here's an example of how to read from a file in Java using a FileReader and a BufferedReader:
+```
+import java.io.*;
+public class ReadFileExample {
+   public static void main(String[] args) {
+      try {
+         File file = new File("example.txt");
+         FileReader fileReader = new FileReader(file);
+         BufferedReader bufferedReader = new BufferedReader(fileReader);
+         String line;
+         while ((line = bufferedReader.readLine()) != null) {
+            System.out.println(line);
+         }
+         fileReader.close();
+      } catch (IOException e) {
+         e.printStackTrace();
+      }
+   }
+}
+```
+
+Similarly, we can write to a file using a FileWriter and a BufferedWriter like this:
+```
+import java.io.*;
+public class WriteFileExample {
+   public static void main(String[] args) {
+      try {
+         File file = new File("example.txt");
+         FileWriter fileWriter = new FileWriter(file);
+         BufferedWriter bufferedWriter = new BufferedWriter(fileWriter);
+         bufferedWriter.write("This is an example text.\n");
+         bufferedWriter.write("This is the second line of the text.\n");
+         bufferedWriter.close();
+      } catch (IOException e) {
+         e.printStackTrace();
+      }
+   }
+}
+```
+
+### Various IO Stream Classes and their usages.
+In Java, there are various I/O stream classes that are used to read and write data. Here's an overview of some of the commonly used I/O stream classes in Java:
+1. **InputStream/OutputStream**: InputStream and OutputStream are abstract classes that are used to read and write bytes, respectively. These classes provide the basic functionality for reading and writing binary data.
+```
+InputStream is = new FileInputStream("file.txt");
+int b;
+while ((b = is.read()) != -1) {
+    // Do something with the byte
+}
+is.close();
+```
+
+2. **Reader/Writer**: Reader and Writer are abstract classes that are used to read and write character-oriented data, respectively. These classes provide the basic functionality for reading and writing text data.
+```
+Reader reader = new FileReader("file.txt");
+int c;
+while ((c = reader.read()) != -1) {
+    // Do something with the character
+}
+reader.close();
+```
+
+3. **BufferedInputStream/BufferedOutputStream**: BufferedInputStream and BufferedOutputStream classes are used to read and write buffered binary data from and to a file, respectively. Buffered input/output streams are faster than unbuffered streams because they reduce the number of disk reads/writes by reading/writing larger chunks of data.
+```
+InputStream is = new FileInputStream("file.txt");
+BufferedInputStream bis = new BufferedInputStream(is);
+int b;
+while ((b = bis.read()) != -1) {
+    // Do something with the byte
+}
+bis.close();
+is.close();
+```
+
+4. **BufferedReader/BufferedWriter**: BufferedReader and BufferedWriter classes are used to read and write text data from and to a file, respectively. These classes provide buffered text I/O operations.
+```
+Reader reader = new FileReader("file.txt");
+BufferedReader br = new BufferedReader(reader);
+String line;
+while ((line = br.readLine()) != null) {
+    // Do something with the line
+}
+br.close();
+reader.close();
+```
+
+### Class Hierarchy of various File IO classes.
+The class hierarchy of various File IO classes in Java is as follows:
+
+#### 1. **InputStream/OutputStream**:
+* FilterInputStream/FilterOutputStream
+* BufferedInputStream/BufferedOutputStream
+* DataInputStream/DataOutputStream
+* ObjectInputStream/ObjectOutputStream
+* PrintStream
+* PushbackInputStream/PushbackOutputStream
+
+
+#### 2. **Reader/Writer**:
+* InputStreamReader/OutputStreamWriter
+* FileReader/FileWriter
+* BufferedReader/BufferedWriter
+* CharArrayReader/CharArrayWriter
+* StringWriter
+* PrintWriter
+* StringReader/StringWriter
+
+#### 3. **File**:
+* FileInputStream/FileOutputStream
+* FileReader/FileWriter
+* RandomAccessFile
