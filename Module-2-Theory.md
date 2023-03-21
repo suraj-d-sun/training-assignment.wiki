@@ -2137,9 +2137,182 @@ In Java serialization, an object graph refers to a graph of related objects that
 
 Let's take an example to understand object graphs in Java serialization. Suppose we have two classes, Person and Address, where each Person object has a reference to an Address object. We want to serialize a Person object and ensure that the associated Address object is also serialized. Here's how we can achieve that:
 ```
+import java.io.*;
+class Address implements Serializable 
+{
+    private String street;
+    private String city;
+    public Address()
+    {
+        this.street="";
+        this.city="";
+    }
+    public Address(String street, String city) 
+    {
+        this.street = street;
+        this.city = city;
+    }
+    public void setStreet(String street)
+    {
+        this.street=street;
+    }
+    public void setCity(String city)
+    {
+        this.city=city;
+    }
+    public String getStreet()
+    {
+        return this.street;
+    }
+    public String getCity()
+    {
+        return this.city;
+    }
+};
 
+class Person implements Serializable {
+    private String name;
+    private Address address;
+    public Person()
+    {
+        this.name="";
+        this.address=null;
+    }
+    public Person(String name, Address address) {
+        this.name = name;
+        this.address = address;
+    }
+    public void setName(String name)
+    {
+        this.name=name;
+    }
+    public void setAddress(Address address)
+    {
+        this.address=address;
+    }
+    public String getName()
+    {
+        return this.name;
+    }
+    public Address getAddress()
+    {
+        return this.address;
+    }
+};
+
+class eg1psp 
+{
+    public static void main(String gg[]) 
+    {
+        Address address=new Address("123 Main St", "Anytown");
+        Person person=new Person("John Doe", address);
+        try 
+        {
+            FileOutputStream fileOut=new FileOutputStream("person.txt");
+            ObjectOutputStream out=new ObjectOutputStream(fileOut);
+            out.writeObject(person);
+            out.close();
+            fileOut.close();
+            System.out.println("Serialized data is saved in person.txt");
+        }catch(IOException i) 
+        {
+            System.out.println(i.getMessage());
+        }
+    }
+}
 ```
+In this example, we have two classes, Person and Address, which implement the Serializable interface. The Person class has a reference to an Address object, which is also serialized because it's part of the object graph.
+
+In the main method, we create a Person object and serialize it to a file named person.ser. We use the ObjectOutputStream class to write the object to the file.
+
+When the Person object is serialized, the associated Address object is also serialized because it's part of the object graph. When the Person object is deserialized, the associated Address object is also deserialized and reconstructed. This ensures that the entire object graph is preserved during serialization and deserialization.
+
 
 ### Using writeObject and readObject.
+writeObject and readObject are methods in Java serialization that allow developers to customize the serialization and deserialization process for a specific class. These methods can be defined in a class that implements the Serializable interface, and they will be automatically called during the serialization and deserialization of that class's objects. These methods can be defined in a class that implements the Serializable interface, and they will be automatically called during the serialization and deserialization of that class's objects.
 
+Here is some more information about these methods:
+
+
+`writeObject(ObjectOutputStream out)`: This method is called by the serialization framework to write the state of an object to an ObjectOutputStream. The method can be used to customize the serialization process by writing additional data to the output stream or by modifying the state of the object before it is serialized. If this method is not defined, the serialization framework will serialize the object using its default serialization mechanism.
+
+`readObject(ObjectInputStream in)`: This method is called by the serialization framework to read the state of an object from an ObjectInputStream. The method can be used to customize the deserialization process by reading additional data from the input stream or by modifying the state of the object after it is deserialized. If this method is not defined, the serialization framework will deserialize the object using its default deserialization mechanism.
+
+Here's an example that shows how to use writeObject and readObject to customize the serialization and deserialization process for a Person class:
+
+```
+import java.io.*;
+class Person implements Serializable 
+{
+    private String name;
+    private int age;
+    public Person()
+    {
+        this.name="";
+        this.age=0;
+    }
+    public Person(String name, int age) 
+    {
+        this.name = name;
+        this.age = age;
+    }
+    public void setName(String name)
+    {
+        this.name=name;
+    }
+    public void setAge(int age)
+    {
+        this.age=age;
+    }
+    public String getName()
+    {
+        return this.name;
+    }
+    public int getAge()
+    {
+        return this.age;
+    }
+    private void writeObject(ObjectOutputStream out) throws IOException 
+    {
+        out.writeObject(name);
+        out.writeInt(age);
+    }
+    private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException
+    {
+        name=(String) in.readObject();
+        age=in.readInt();
+    }
+    public String toString() 
+    {
+        return "Person [name=" + name + ", age=" + age + "]";
+    }
+};
+class eg1psp
+{
+    public static void main(String gg[]) 
+    {
+        Person person = new Person("Bruce Wayne", 30);
+        try 
+        {
+            FileOutputStream fileOut = new FileOutputStream("person.txt");
+            ObjectOutputStream out = new ObjectOutputStream(fileOut);
+            out.writeObject(person);
+            out.close();
+            fileOut.close();
+            System.out.println("Serialized data is saved in person.txt");
+
+            FileInputStream fileIn = new FileInputStream("person.txt");
+            ObjectInputStream in = new ObjectInputStream(fileIn);
+            Person newPerson = (Person) in.readObject();
+            in.close();
+            fileIn.close();
+            System.out.println("Deserialized data:");
+            System.out.println(newPerson);
+        }catch(Exception ee) 
+        {
+            System.out.println(ee.getMessage());
+        }
+    }
+};
+```
 
