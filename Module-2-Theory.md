@@ -2459,3 +2459,14 @@ public class OuterClass {
 }
 ```
 * In this example, the StaticInnerClass is defined as a static member of the OuterClass. The printVariables method of the StaticInnerClass accesses the static and instance variables of the OuterClass, but it cannot access non-static instance variables of the outer class. An instance of the StaticInnerClass is created and its method is called in the main method of the OuterClass.
+
+
+***
+
+## Threads
+### Creating Threads and starting.
+### Thread States.
+### Sleep, notify, notifyAll, yield, join methods.
+### Synchronization.
+### Locks.
+### Thread Interaction.
