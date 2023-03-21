@@ -2316,3 +2316,146 @@ class eg1psp
 };
 ```
 
+***
+
+
+## Inner Classes
+In Java, an inner class is a class that is defined within the body of another class. Inner classes provide a way to logically group classes that are only used in one place, and they can help to keep code organized and modular.
+
+### Regular Inner Classes
+A regular inner class in Java is a non-static nested class that is defined inside another class. It has access to all members of the enclosing class, including private members. Here is an example of a regular inner class:
+```
+public class Outer 
+{
+    private int outerField;
+    public class Inner {
+        private int innerField;
+
+        public Inner(int innerField) {
+            this.innerField = innerField;
+        }
+
+        public void printFields() {
+            System.out.println("outerField: " + outerField);
+            System.out.println("innerField: " + innerField);
+        }
+    }
+
+    public Outer(int outerField) {
+        this.outerField = outerField;
+    }
+
+    public void callInner() {
+        Inner inner = new Inner(42);
+        inner.printFields();
+    }
+
+    public static void main(String[] args) {
+        Outer outer = new Outer(10);
+        outer.callInner();
+    }
+}
+```
+Output : 
+```
+outerField: 10
+innerField: 42
+```
+
+* This demonstrates how the Inner class has access to both the private outerField and the private innerField. Note that in order to create an instance of the Inner class, we first need to create an instance of the Outer class. This is because the Inner class is tied to an instance of the Outer class, and it cannot exist on its own.
+
+### Method-Local Inner Class
+A method-local inner class is a type of inner class in Java that is defined inside a method. This type of inner class can only be accessed within the method in which it is defined and cannot be accessed outside of it.
+
+Method-local inner classes are often used when a class needs to be defined to implement a particular behavior or to provide a specific functionality that is only needed within a particular method.
+
+Here is an example of a method-local inner class:
+```
+public class OuterClass {
+
+    public void outerMethod() {
+        // Define a method-local inner class
+        class InnerClass {
+            public void innerMethod() {
+                System.out.println("This is the inner method");
+            }
+        }
+        
+        // Create an instance of the inner class and call its method
+        InnerClass inner = new InnerClass();
+        inner.innerMethod();
+    }
+    
+    public static void main(String[] args) {
+        // Create an instance of the outer class and call its method
+        OuterClass outer = new OuterClass();
+        outer.outerMethod();
+    }
+}
+```
+Output : 
+```
+This is the inner method
+```
+* In this example, the InnerClass is defined inside the outerMethod of the OuterClass. The innerMethod of the InnerClass is called inside the outerMethod. Since the InnerClass is defined within the outerMethod, it cannot be accessed outside of it.
+
+### Anonymous Inner Class
+An anonymous inner class is a type of inner class in Java that does not have a name. It is defined and instantiated at the same time, often as a subclass of an existing class or an implementation of an interface.
+
+Anonymous inner classes are commonly used when a class needs to be defined and used only once, without the need for creating a separate named class. They are often used in event handling, where a listener interface is implemented and registered with a GUI component, or in other situations where a small amount of behavior needs to be defined inline.
+
+Here is an example of an anonymous inner class:
+```
+import java.awt.event.*;
+import javax.swing.*;
+public class AnonymousInnerClassExample 
+{
+    public static void main(String[] args) 
+    {
+        // Create an instance of the ActionListener interface using an anonymous inner class
+        ActionListener listener = new ActionListener() 
+        {
+            @Override
+            public void actionPerformed(ActionEvent e) 
+            {
+                System.out.println("Button clicked!");
+            }
+        };
+        
+        // Register the listener with a JButton
+        JButton button = new JButton("Click me");
+        button.addActionListener(listener);
+    }
+}
+```
+* In this example, an instance of the ActionListener interface is created using an anonymous inner class. The actionPerformed method of the ActionListener interface is implemented inline and printed a message to the console. The anonymous inner class is then registered with a JButton component using the addActionListener method.
+
+### Static Inner Class
+A static inner class is a type of inner class in Java that is defined as a static member of an outer class. Unlike non-static inner classes, a static inner class can be instantiated without an instance of the outer class.
+
+Static inner classes are often used when a class needs to be associated with an outer class, but does not depend on any instance-specific information. They can be used to group related classes together in a single file, and can improve encapsulation by limiting the visibility of the inner class to the outer class and other classes within the same package.
+
+Here is an example of a static inner class:
+```
+public class OuterClass {
+
+    private static int staticOuterVariable = 10;
+    private int instanceOuterVariable = 20;
+    
+    // Define a static inner class
+    public static class StaticInnerClass {
+        public void printVariables() {
+            // Access the static and instance variables of the outer class
+            System.out.println("Static outer variable: " + staticOuterVariable);
+            // Cannot access instanceOuterVariable here as it is not a static variable
+        }
+    }
+    
+    public static void main(String[] args) {
+        // Create an instance of the static inner class and call its method
+        StaticInnerClass staticInner = new StaticInnerClass();
+        staticInner.printVariables();
+    }
+}
+```
+* In this example, the StaticInnerClass is defined as a static member of the OuterClass. The printVariables method of the StaticInnerClass accesses the static and instance variables of the OuterClass, but it cannot access non-static instance variables of the outer class. An instance of the StaticInnerClass is created and its method is called in the main method of the OuterClass.
