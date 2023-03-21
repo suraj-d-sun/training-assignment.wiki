@@ -1862,12 +1862,84 @@ names.sort(String::compareTo);
 System.out.println(names);
 ```
 
+### Supplier, Consumer and BiConsumer
+In Java, Supplier, Consumer, and BiConsumer are functional interfaces that are commonly used in functional programming. These interfaces represent functions that take no arguments and return a value, take one argument and return no value, and take two arguments and return no value, respectively.
 
-### SupplierConsumer and BiConsumer
+
+1. `Supplier` 
+Supplier is a functional interface that takes no arguments and returns a value of a specified type. It has a single abstract method called get, which takes no arguments and returns a value of the specified type. Here's an example that uses Supplier to generate a random number:
+```
+Supplier<Double> randomNumber = () -> Math.random();
+double number = randomNumber.get(); // returns a random number between 0 and 1
+```
+
+2. `Consumer`
+Consumer is a functional interface that takes one argument of a specified type and returns no value. It has a single abstract method called accept, which takes an argument of the specified type and performs an action on it. Here's an example that uses Consumer to print the elements of a list:
+```
+Consumer<String> printElement = str -> System.out.println(str);
+List<String> strings = Arrays.asList("hello", "world");
+strings.forEach(printElement); // prints "hello" and "world" to the console
+```
+
+3. BiConsumer is a functional interface that takes two arguments of specified types and returns no value. It has a single abstract method called accept, which takes two arguments of the specified types and performs an action on them. Here's an example that uses BiConsumer to print the keys and values of a map:
+```
+BiConsumer<String, Integer> printEntry = (key, value) -> System.out.println(key + ": " + value);
+Map<String, Integer> map = new HashMap<>();
+map.put("one", 1);
+map.put("two", 2);
+map.forEach(printEntry); // prints "one: 1" and "two: 2" to the console
+```
+
 
 ### Predicate and BiPredicate
+In Java, Predicate and BiPredicate are functional interfaces that represent boolean-valued functions that take one and two arguments respectively. These interfaces can be used to test a condition and return a boolean result.
+
+
+Predicate is a functional interface that represents a function that takes one argument and returns a boolean result. It has a single abstract method called test, which takes an argument of the specified type and returns a boolean value indicating whether the condition is true or false. Here is an example that uses Predicate to check if a string is empty:
+```
+Predicate<String> isEmpty = str -> str.isEmpty();
+boolean result = isEmpty.test(""); // returns true
+```
+
+BiPredicate is a functional interface that represents a function that takes two arguments and returns a boolean result. It has a single abstract method called test, which takes two arguments of the specified types and returns a boolean value indicating whether the condition is true or false. Here is an example that uses BiPredicate to check if two strings are equal:
+```
+BiPredicate<String, String> isEqual = (str1, str2) -> str1.equals(str2);
+boolean result = isEqual.test("hello", "world"); // returns false
+```
+
+Here are some examples of the default and static methods provided by Predicate and BiPredicate:
+
+1. *and*: Returns a composed predicate that represents a logical AND of this predicate and another predicate.
+2. *or*: Returns a composed predicate that represents a logical OR of this predicate and another predicate.
+3. *negate*: Returns a predicate that represents the logical negation of this predicate.
+4. *isEqual*: A static method that can be used to create a specialized instance of a BiPredicate interface that tests for equality between two objects.
+
+
 
 ### Function and BiFunction
+In Java, Function and BiFunction are functional interfaces that represent functions that take one and two arguments respectively and produce a result.
+
+
+Function is a functional interface that represents a function that takes one argument and produces a result. It has a single abstract method called apply, which takes an argument of the specified type and returns a result of the specified type. Here is an example that uses Function to convert a string to an integer:
+```
+Function<String, Integer> stringToInt = str -> Integer.parseInt(str);
+Integer result = stringToInt.apply("123"); // returns 123
+```
+
+BiFunction is a functional interface that represents a function that takes two arguments and produces a result. It has a single abstract method called apply, which takes two arguments of the specified types and returns a result of the specified type. Here is an example that uses BiFunction to concatenate two strings:
+```
+BiFunction<String, String, String> concatenate = (str1, str2) -> str1 + str2;
+String result = concatenate.apply("Hello, ", "World!"); // returns "Hello, World!"
+```
+
+Here are some examples of the default and static methods provided by Function and BiFunction:
+
+1. andThen: Returns a composed function that first applies the current function and then applies another function to the result.
+2. compose: Returns a composed function that first applies another function to the input and then applies the current function to the result.
+3. identity: Returns a function that simply returns its input argument.
+4. apply: A static method that can be used to create a specialized instance of a Function or BiFunction interface based on a method reference.
+
+
 
 ### UnaryOperator and BinaryOperator
 UnaryOperator and BinaryOperator are functional interfaces in Java that extend the Function interface. They are used to represent operations that take one or two arguments respectively and return a result of the same type as the arguments.
@@ -1888,5 +1960,186 @@ int result = sum.apply(5, 3);
 * In the above example, we defined a BinaryOperator sum that takes two integers and returns their sum. We then called the apply method of the BinaryOperator with the integers 5 and 3 and stored the result in the result variable.
 
 
-
 ### Using Java Streams with Collections.
+Java streams are a powerful feature introduced in Java 8 that enable functional-style operations on collections. Streams allow you to perform a sequence of operations on the elements of a collection, such as filtering, mapping, and reducing, in a concise and readable way.
+
+Here's an example of using streams with collections in Java:
+```
+List<String> names = Arrays.asList("Alice", "Bob", "Charlie", "David", "Eve");
+
+// Use streams to filter and map the elements of the list
+List<String> filteredNames = names.stream()
+    .filter(name -> name.length() > 4) // keep names with more than 4 characters
+    .map(String::toUpperCase) // convert names to uppercase
+    .collect(Collectors.toList()); // collect the filtered and mapped names into a new list
+
+System.out.println(filteredNames); // prints ["CHARLIE", "DAVID"]
+```
+
+Here's a brief explanation of each of these operations:
+
+* filter: This operation applies a predicate function to each element of the stream and returns a new stream that contains only the elements that satisfy the predicate. In this case, we keep only the names that have more than 4 characters.
+* map: This operation applies a mapping function to each element of the stream and returns a new stream that contains the results of the mapping. In this case, we convert each name to uppercase using the toUpperCase method.
+* collect: This operation collects the elements of the stream into a new collection. In this case, we use the toList method of the Collectors class to collect the filtered and mapped names into a new list.
+
+
+1. **`Stream operations`**
+Streams support two types of operations: intermediate operations and terminal operations. Intermediate operations transform a stream into another stream, while terminal operations produce a result or side effect, and end the stream. Some common intermediate operations include filter, map, flatMap, distinct, sorted, and peek. Some common terminal operations include forEach, collect, reduce, count, min, and max.
+
+Here's an example that uses a combination of intermediate and terminal operations on a list of integers:
+```
+List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5);
+int sum = numbers.stream()
+    .filter(n -> n % 2 == 0) // keep only even numbers
+    .map(n -> n * n) // square each even number
+    .reduce(0, Integer::sum); // sum the squared even numbers
+System.out.println(sum); // prints 20
+```
+
+2. **`Parallel streams`**
+Parallel streams allow you to perform stream operations in parallel, which can significantly improve the performance of certain types of operations on large collections. Here's an example that uses a parallel stream to calculate the sum of the squares of the first 10,000 positive integers:
+```
+long sum = IntStream.rangeClosed(1, 10000)
+    .parallel() // use a parallel stream
+    .mapToLong(n -> n * n) // square each number
+    .sum(); // sum the squares
+System.out.println(sum); // prints 333383335000
+```
+
+3. **`Collectors`**
+Collectors are used in terminal operations to collect the elements of a stream into a collection, such as a list, set, or map. The Collectors class provides a set of static factory methods for creating collectors. Here's an example that uses a collector to group a list of names by their first letter:
+```
+List<String> names = Arrays.asList("Alice", "Bob", "Charlie", "David", "Eve");
+Map<Character, List<String>> groups = names.stream()
+    .collect(Collectors.groupingBy(name -> name.charAt(0)));
+System.out.println(groups); // prints {A=[Alice], B=[Bob], C=[Charlie], D=[David], E=[Eve]}
+```
+
+***
+
+
+
+
+## Serialization
+Serialization in Java is the process of converting an object into a byte stream, which can then be stored in a file, sent over a network, or otherwise transported across a different system. Deserialization is the reverse process of converting a byte stream back into an object.
+
+Here's an example of serialization in Java:
+```
+import java.io.*;
+
+public class Person implements Serializable {
+    private String name;
+    private int age;
+
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public static void main(String[] args) throws IOException, ClassNotFoundException {
+        Person person = new Person("Alice", 25);
+
+        // serialize the person object to a byte stream
+        ByteArrayOutputStream byteStream = new ByteArrayOutputStream();
+        ObjectOutputStream objectStream = new ObjectOutputStream(byteStream);
+        objectStream.writeObject(person);
+        objectStream.close();
+
+        // deserialize the byte stream back into an object
+        byte[] bytes = byteStream.toByteArray();
+        ByteArrayInputStream byteInputStream = new ByteArrayInputStream(bytes);
+        ObjectInputStream objectInputStream = new ObjectInputStream(byteInputStream);
+        Person deserializedPerson = (Person) objectInputStream.readObject();
+        objectInputStream.close();
+
+        System.out.println("Name: " + deserializedPerson.getName());
+        System.out.println("Age: " + deserializedPerson.getAge());
+    }
+}
+```
+Serialization is a powerful feature of Java that allows objects to be easily transported and stored, but it has some limitations and potential issues, such as version compatibility, security, and performance. Careful consideration should be given to the design and implementation of serialized classes and the serialization process.
+
+
+### ObjectOutputStream and ObjectInputStream.
+ObjectOutputStream and ObjectInputStream are two classes in Java that are used to serialize and deserialize Java objects, respectively.
+
+`ObjectOutputStream` provides methods to write primitive data types, arrays, strings, and objects to an output stream in a binary format. When writing an object, the ObjectOutputStream traverses the object's reference graph and writes each object to the stream in a depth-first manner, taking care to handle circular references and duplicate objects properly.
+
+`ObjectInputStream` provides methods to read primitive data types, arrays, strings, and objects from an input stream in the same binary format used by ObjectOutputStream. When reading an object, the ObjectInputStream reconstructs the object graph in memory, using the class definitions and object data read from the stream.
+
+Here is an example of how to use ObjectOutputStream and ObjectInputStream to serialize and deserialize a Java object:
+```
+import java.io.*;
+
+public class SerializeDemo {
+
+    public static void main(String[] args) {
+        // create a Person object
+        Person person = new Person("Alice", 25);
+
+        // serialize the object to a file
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("person.ser"))) {
+            out.writeObject(person);
+            System.out.println("Person object serialized to person.ser file");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        // deserialize the object from the file
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream("person.ser"))) {
+            Person deserializedPerson = (Person) in.readObject();
+            System.out.println("Deserialized Person object: " + deserializedPerson);
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+    }
+
+}
+
+class Person implements Serializable {
+    private String name;
+    private int age;
+
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    @Override
+    public String toString() {
+        return "Person{" +
+                "name='" + name + '\'' +
+                ", age=" + age +
+                '}';
+    }
+}
+```
+
+### Object Graphs
+In Java serialization, an object graph refers to a graph of related objects that need to be serialized together. When an object is serialized, all the objects referenced by it, directly or indirectly, are serialized too, forming an object graph.
+
+
+Let's take an example to understand object graphs in Java serialization. Suppose we have two classes, Person and Address, where each Person object has a reference to an Address object. We want to serialize a Person object and ensure that the associated Address object is also serialized. Here's how we can achieve that:
+```
+
+```
+
+### Using writeObject and readObject.
+
+
