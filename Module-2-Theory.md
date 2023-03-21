@@ -2682,3 +2682,53 @@ In this example, we create a ReentrantLock object and use it to synchronize acce
 
 
 ### Thread Interaction
+Thread interaction refers to the ability of multiple threads to communicate and coordinate with each other in order to achieve a common goal. In Java, there are several mechanisms that can be used for thread interaction, including:
+
+1. **wait() and notify() methods**: These methods are used to implement a simple form of thread coordination, where one or more threads wait for a certain condition to be met before continuing their execution. The wait() method causes the current thread to wait until another thread calls notify() on the same object. The notify() method wakes up one of the waiting threads.
+
+2. **join() method**: The join() method is used to wait for a thread to complete its execution before continuing with the current thread. When a thread calls join() on another thread, it blocks until the other thread completes.
+
+3. **Thread.sleep() method**: The Thread.sleep() method is used to pause the execution of a thread for a certain amount of time. This can be used to introduce delays or to temporarily yield the CPU to other threads.
+
+4. **Inter-thread communication using shared variables**: Threads can communicate with each other by sharing variables. However, this can lead to synchronization issues if the variables are not accessed in a thread-safe manner.
+
+Here's an example of how wait() and notify() can be used for thread interaction:
+```
+public class Message 
+{
+    private String message;
+    private boolean empty = true;
+
+    public synchronized String read() 
+    {
+        while(empty) 
+        {
+            try 
+            {
+                wait();
+            }catch(InterruptedException e) 
+            {}
+        }
+        empty=true;
+        notifyAll();
+        return message;
+    }
+
+    public synchronized void write(String message) 
+    {
+        while(!empty) 
+        {
+            try 
+            {
+                wait();
+            }catch(InterruptedException e) {}
+        }
+        empty=false;
+        this.message=message;
+        notifyAll();
+    }
+}
+```
+In this example, we have a Message object that can be read and written by multiple threads. The read() method waits until there is a message to read, while the write() method waits until there is space to write a new message. The wait() and notifyAll() methods are used to coordinate the threads and ensure that they don't access the shared resource simultaneously.
+
+* Thread interaction is an important aspect of multithreaded programming, as it allows threads to work together to achieve a common goal. However, it can also be a source of synchronization issues and other threading problems, so it's important to use these mechanisms judiciously and in a thread-safe manner.
