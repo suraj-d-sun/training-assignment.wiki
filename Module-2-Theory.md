@@ -2464,9 +2464,221 @@ public class OuterClass {
 ***
 
 ## Threads
+In computing, a thread is a basic unit of execution within a process. A thread is a sequence of instructions that can be executed independently and concurrently with other threads within the same process.
+
+In Java, threads are implemented using the Thread class, which provides methods for creating and managing threads. When a Java program is executed, a main thread is created automatically to execute the main method of the program. Additional threads can be created by instantiating objects of the Thread class and passing a Runnable object to the constructor or by extending the Thread class itself and overriding the run method.
+
+Java threads can be used for a variety of purposes, including parallel processing, managing user interfaces, performing background tasks, and more. However, care must be taken to avoid issues such as race conditions, deadlocks, and other synchronization problems that can occur when multiple threads access shared resources concurrently.
+
+Here is an example of using threads in Java:
+```
+public class MyThread implements Runnable {
+    @Override
+    public void run() {
+        // Code to be executed by the thread
+        for (int i = 0; i < 10; i++) {
+            System.out.println("Thread " + Thread.currentThread().getId() + ": " + i);
+        }
+    }
+    
+    public static void main(String[] args) {
+        // Create a new thread and start it
+        Thread thread = new Thread(new MyThread());
+        thread.start();
+        
+        // Execute code on the main thread
+        for (int i = 0; i < 10; i++) {
+            System.out.println("Main thread: " + i);
+        }
+    }
+}
+```
+
 ### Creating Threads and starting.
-### Thread States.
-### Sleep, notify, notifyAll, yield, join methods.
-### Synchronization.
-### Locks.
-### Thread Interaction.
+In Java, threads can be created and started using the Thread class. There are two ways to create a thread in Java: by implementing the Runnable interface and passing an instance of the implementing class to the Thread constructor, or by extending the Thread class itself and overriding its run method.
+
+Here is an example of creating and starting a thread by implementing the Runnable interface:
+```
+public class MyRunnable implements Runnable {
+    public void run() {
+        System.out.println("Thread is running");
+    }
+
+    public static void main(String args[]) {
+        MyRunnable myRunnable = new MyRunnable();
+        Thread thread = new Thread(myRunnable);
+        thread.start();
+    }
+}
+```
+In this example, the MyRunnable class implements the Runnable interface and overrides its run method to print a message to the console. The main method creates an instance of MyRunnable, creates a new Thread object by passing the MyRunnable instance to its constructor, and then starts the thread using the start method of the Thread class.
+
+
+Here is an example of creating and starting a thread by extending the Thread class:
+```
+public class MyThread extends Thread {
+    public void run() {
+        System.out.println("Thread is running");
+    }
+
+    public static void main(String args[]) {
+        MyThread myThread = new MyThread();
+        myThread.start();
+    }
+}
+```
+
+In this example, the MyThread class extends the Thread class and overrides its run method to print a message to the console. The main method creates an instance of MyThread and then starts the thread using the start method of the Thread class.
+
+
+### Thread States
+Thread states refer to the different stages that a thread can be in during its execution. Here are some common thread states:
+
+1. **New**: A thread is in this state when it has been created, but not started yet.
+2. **Runnable**: A thread is in this state when it has been started and is ready to run, but the operating system has not yet assigned it CPU time.
+3. **Running**: A thread is in this state when the operating system has assigned it CPU time and it is currently executing.
+4. **Blocked**: A thread is in this state when it is waiting for a resource or event to become available. For example, if a thread tries to read from a file that is not yet available, it will be blocked until the file becomes available.
+5. **Waiting**: A thread is in this state when it is waiting for another thread to perform a certain action. For example, if one thread is waiting for another thread to finish executing before it can continue, it will be in the waiting state.
+6. **Timed waiting**: A thread is in this state when it is waiting for a certain amount of time. For example, if a thread needs to wait for 5 seconds before it can continue, it will be in the timed waiting state.
+7. **Terminated**: A thread is in this state when it has finished executing and has been terminated.
+
+
+### Sleep, notify, notifyAll, yield, join methods
+Sleep, notify, notifyAll, yield, and join are methods in Java that are used to control the behavior of threads. These methods are important in multithreaded programming to coordinate the execution of threads and prevent race conditions or other synchronization issues. Developers need to use these methods appropriately to ensure proper execution of their code.
+
+Here's a brief overview of each:
+
+1. `Sleep()`: The Sleep() method causes the currently executing thread to pause for a specified amount of time. This method is used to introduce a delay or to provide time for other threads to execute.
+2. `Notify()`: The Notify() method wakes up a single thread that is waiting on the object's monitor. If multiple threads are waiting, only one of them will be notified and the rest will continue to wait.
+3. `NotifyAll()`: The NotifyAll() method wakes up all the threads that are waiting on the object's monitor. All threads will compete for the monitor and the one that acquires it will continue executing.
+4. `Yield()`: The Yield() method causes the currently executing thread to pause temporarily and give other threads a chance to execute. If there are no other threads waiting, the current thread will continue executing.
+5. `Join()`: The Join() method waits for the thread on which it is called to complete its execution. If a thread calls Join() on another thread, it will pause its own execution until the other thread completes.
+
+```
+public class ExampleThread extends Thread 
+{
+    private int number;
+    private ExampleThread nextThread;
+    public ExampleThread(int number) 
+    {
+        this.number=number;
+    }
+    public void setNextThread(ExampleThread nextThread) 
+    {
+        this.nextThread=nextThread;
+    }
+    public void run() 
+    {
+        System.out.println("Thread " + number + " started.");
+        try 
+        {
+            Thread.sleep(1200);
+        }catch(InterruptedException e) 
+        {
+            e.printStackTrace();
+        }
+        if(nextThread!=null) 
+        {
+            synchronized(nextThread) 
+            {
+                System.out.println("Thread " + number + " notifying next thread.");
+                nextThread.notify();
+            }
+        }
+    }
+    public static void main(String[] args) 
+    {
+        ExampleThread thread1=new ExampleThread(1);
+        ExampleThread thread2=new ExampleThread(2);
+        ExampleThread thread3=new ExampleThread(3);
+
+        thread1.setNextThread(thread2);
+        thread2.setNextThread(thread3);
+        thread3.setNextThread(null);
+        thread1.start();
+        try 
+        {
+            synchronized(thread1) 
+            {
+                thread1.wait();
+                System.out.println("Thread 1 finished waiting.");
+            }
+            synchronized(thread2) 
+            {
+                thread2.wait();
+                System.out.println("Thread 2 finished waiting.");
+            }
+            synchronized(thread3) 
+            {
+                thread3.wait();
+                System.out.println("Thread 3 finished waiting.");
+            }
+        }catch(InterruptedException e) 
+        {
+            e.printStackTrace();
+        }
+        System.out.println("All threads finished.");
+    }
+};
+```
+
+### Synchronization
+In Java, synchronization is a technique that is used to control the access of multiple threads to shared resources. When multiple threads access a shared resource simultaneously, it can lead to race conditions and other synchronization issues. Synchronization allows us to ensure that only one thread can access a shared resource at a time, preventing these issues from occurring.
+
+Synchronization in Java is achieved using the "synchronized" keyword. When a method or block of code is declared as synchronized, only one thread can execute it at a time. Other threads that try to access the synchronized code will be blocked until the executing thread has completed.
+
+Here's an example of a synchronized method:
+
+```
+public class Counter {
+    private int count = 0;
+
+    public synchronized void increment() {
+        count++;
+    }
+
+    public int getCount() {
+        return count;
+    }
+}
+```
+* In this example, the increment() method is declared as synchronized. This means that only one thread can execute it at a time. When a thread enters the synchronized block, it acquires the lock on the object and all other threads that try to enter the same synchronized block are blocked until the lock is released.
+
+Synchronization is important in multithreaded programming to ensure that shared resources are accessed safely and without any race conditions or synchronization issues. However, excessive synchronization can lead to performance issues, as threads will have to wait for the lock to be released before they can execute the synchronized code. Therefore, synchronization should be used judiciously and only when it is necessary to ensure thread safety.
+
+
+### Locks
+Locks are another mechanism that can be used for synchronization in Java. They provide more flexibility and control than the synchronized keyword, allowing for more complex synchronization scenarios.
+
+A lock is an object that can be acquired and released by threads. When a thread acquires a lock, it gains exclusive access to a shared resource and prevents other threads from accessing it. The lock can then be released when the thread is finished with the shared resource, allowing other threads to acquire the lock and access the resource.
+
+The most common implementation of a lock in Java is the ReentrantLock class. Here's an example of how it can be used:
+```
+import java.util.concurrent.locks.*;
+
+public class Counter {
+    private int count = 0;
+    private Lock lock = new ReentrantLock();
+
+    public void increment() {
+        lock.lock();
+        try {
+            count++;
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    public int getCount() {
+        return count;
+    }
+}
+```
+In this example, we create a ReentrantLock object and use it to synchronize access to the count variable. The increment() method acquires the lock by calling lock() on the lock object, and releases it by calling unlock() in a finally block. This ensures that the lock is always released, even if an exception is thrown.
+
+* Locks provide more control than the synchronized keyword, as they allow us to specify the order in which threads should be granted access to the shared resource. They also support more advanced features, such as the ability to interrupt a thread that is waiting for a lock, or the ability to try to acquire a lock without blocking.
+
+* However, locks can also be more difficult to use correctly than the synchronized keyword, as they require explicit locking and unlocking, which can lead to errors if not done correctly. Therefore, it's important to use locks judiciously and only when they are necessary for complex synchronization scenarios.
+
+
+### Thread Interaction
